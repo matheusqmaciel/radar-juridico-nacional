@@ -1,0 +1,78 @@
+schema_version: 1.0.0
+timezone: America/Bahia
+daily_report_target_time: 08:00
+github_actions_cron_utc:
+  daily_radar: 0 9 * * *
+  critical_deadlines_evening: 0 21 * * *
+  weekly_audit_sunday: 0 11 * * 0
+weekly_rotation:
+  monday:
+    focus: Justica Federal e Magistratura
+    groups:
+    - trf
+    - tj_magistratura
+    - trt_magistratura
+    - jm
+    - enam
+    - cnj
+    - enfam
+  tuesday:
+    focus: Ministerio Publico e Defensorias
+    groups:
+    - mpf
+    - mpt
+    - mpm
+    - mpdft
+    - mpe
+    - cnmp
+    - dpu
+    - dpe
+  wednesday:
+    focus: Advocacia Publica
+    groups:
+    - agu
+    - pgu
+    - pgf
+    - pgfn
+    - pgbc
+    - pge
+    - pgm
+    - procuradorias_legislativas_autarquicas
+  thursday:
+    focus: Tribunais e Concursos-Meio
+    groups:
+    - trf_servidores
+    - trt_servidores
+    - tre_servidores
+    - tj_servidores
+    - tribunais_superiores
+  friday:
+    focus: Carreiras Policiais, Controle e Gestao
+    groups:
+    - pf
+    - prf
+    - pc
+    - tcu
+    - tce
+    - tcm
+    - cgu
+    - receita
+    - legislativo
+    - agencias
+    - gestao
+  saturday:
+    focus: Docencia e Cobertura Territorial
+    groups:
+    - universidades_federais
+    - universidades_estaduais
+    - institutos_federais
+    - escolas_governo
+    - bahia_municipios
+  sunday:
+    focus: Auditoria, Recuperacao e Expansao
+    groups:
+    - auditoria
+    - recuperacao_falhas
+    - retroativo
+    - novas_bancas
+    - revisao_prazos

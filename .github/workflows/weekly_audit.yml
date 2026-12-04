@@ -1,0 +1,50 @@
+name: Auditoria Semanal, IBGE Bahia e Recuperacao (Domingo)
+
+on:
+  schedule:
+    # Domingo 11:00 UTC = 08:00 America/Bahia
+    - cron: "0 11 * * 0"
+  workflow_dispatch:
+
+concurrency:
+  group: radar-state-lock
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  weekly-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+      - run: pip install -r requirements.txt
+      - name: Restaurar estado
+        run: |
+          if git ls-remote --exit-code --heads origin state; then
+            git fetch origin state
+            git checkout origin/state -- data/radar.db reports/ || true
+          fi
+      - name: Sincronizar 417 municipios oficiais da Bahia via IBGE
+        run: python scripts/sync_ibge_bahia.py
+      - name: Executar auditoria e recuperacao
+        run: python main.py --mode online
+      - name: Backup e compactacao SQLite
+        run: python scripts/backup_db.py
+      - name: Persistir estado
+        run: |
+          git config user.name "radar-juridico-bot"
+          git config user.email "radar-bot@users.noreply.github.com"
+          git checkout -B state
+          git add -f data/radar.db reports/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(state): auditoria semanal $(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+            git push origin state --force-with-lease
+          fi

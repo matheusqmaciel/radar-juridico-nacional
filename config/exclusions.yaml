@@ -1,0 +1,74 @@
+schema_version: 1.0.0
+exclusions:
+- exclusion_id: excl_cacd
+  scope: career
+  institution: Ministerio das Relacoes Exteriores / Instituto Rio Branco
+  career: CACD
+  edital_number: null
+  edital_year: null
+  permanent: true
+  reversible: true
+  reason: Carreira CACD desativada por determinacao expressa do candidato
+  needs_confirmation: false
+- exclusion_id: excl_tjap_anterior
+  scope: specific_contest
+  institution: TJAP
+  career: null
+  edital_number: PENDENTE_CONFIRMACAO
+  edital_year: 2026
+  permanent: false
+  reversible: true
+  reason: Concurso especifico do TJAP anteriormente descartado (numero exato do edital pendente de confirmacao)
+  needs_confirmation: true
+- exclusion_id: excl_eppgg_saeb_ba_2026
+  scope: specific_contest
+  institution: SAEB/SEPLAN Bahia
+  career: EPPGG
+  edital_number: EPPGG_2026
+  edital_year: 2026
+  permanent: false
+  reversible: true
+  reason: Concurso EPPGG SAEB/SEPLAN Bahia de 2026 anteriormente descartado
+  needs_confirmation: false
+- exclusion_id: excl_pcac_delegado_001_2026
+  scope: specific_contest
+  institution: PCAC
+  career: Delegado de Policia
+  edital_number: 001/2026
+  edital_year: 2026
+  permanent: false
+  reversible: true
+  reason: PCAC Delegado Edital 001/2026 excluido do acompanhamento ativo
+  needs_confirmation: false
+- exclusion_id: excl_cubatao_003_2026
+  scope: specific_contest
+  institution: Prefeitura de Cubatao
+  career: null
+  edital_number: 003/2026
+  edital_year: 2026
+  permanent: false
+  reversible: true
+  reason: Cubatao Edital 003/2026 excluido do acompanhamento ativo
+  needs_confirmation: false
+- exclusion_id: excl_pcba_delegado_suspenso
+  scope: specific_contest
+  institution: PCBA
+  career: Delegado de Policia
+  edital_number: SUSPENSO_JUDICIALMENTE
+  edital_year: 2026
+  permanent: false
+  reversible: true
+  reason: Concurso atual de Delegado da PCBA suspenso judicialmente e retirado do acompanhamento ativo (nao exclui futuros
+    editais)
+  needs_confirmation: true
+preserved_history:
+- id: uema_267_2026_codo
+  institution: UEMA
+  edital_number: 267/2026-SUCONS/UEMA
+  role: Professor Substituto de Direito
+  municipality: Codo
+  uf: MA
+  registration_start: '2026-11-25'
+  registration_end: '2026-12-02'
+  verified_status: Inscricoes encerradas em 02/12/2026 (analise de inscricoes de 04/12 a 07/12/2026)
+  official_url: https://concursoseseletivos.uema.br/eventos/detalhes/9353673c-6641-42ef-9638-0ee29d8615f0

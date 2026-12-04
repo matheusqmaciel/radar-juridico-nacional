@@ -1,0 +1,24 @@
+schema_version: 1.0.0
+critical_rules:
+- inscricoes_encerrando_48h
+- convocacao_pessoal
+- alteracao_data_prova
+- prazo_recurso_iminente
+- indeferimento
+- suspensao_ou_retomada_monitorado
+- edital_magistratura_federal
+- edital_mpf
+- edital_enam
+high_priority_rules:
+- nova_oportunidade_juridica_elegivel
+- abertura_inscricoes
+- comissao_carreira_prioritaria
+- contratacao_banca
+- edital_docente_compativel
+- concurso_relevante_bahia
+deadline_reminders_days:
+- 15
+- 7
+- 3
+- 1
+- 0

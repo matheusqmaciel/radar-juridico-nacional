@@ -1,0 +1,21 @@
+schema_version: 1.0.0
+http_timeout_seconds: 25
+max_retries: 3
+retry_backoff_seconds:
+- 2
+- 5
+- 12
+max_concurrent_requests: 4
+max_pdf_size_mb: 25
+max_run_duration_minutes: 18
+rolling_window_days: 14
+initial_retroactive_start_date: '2026-11-15'
+ocr_enabled_selectively: true
+ocr_max_pages_per_pdf: 15
+github_actions_free_tier_private_minutes_month: 2000
+github_actions_monthly_budget_target_minutes: 900
+reserve_safety_margin_percent: 30
+paid_services_authorized: false
+forbidden_channels:
+- telegram
+- firecrawl

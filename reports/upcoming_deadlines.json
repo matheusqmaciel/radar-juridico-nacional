@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "run_20261203_084713_baseline",
+  "generated_at": "2026-12-03T08:47:13-03:00",
+  "count": 3,
+  "items": [
+    {
+      "deadline_id": "dl_reg_pcpe_delegado_2026",
+      "description": "Encerramento inscricoes: Policia Civil de Pernambuco (PCPE) (Delegado de Policia)",
+      "deadline_type": "encerramento_inscricoes",
+      "due_at": "2026-12-16",
+      "days_remaining": 13,
+      "severity": "ordinario",
+      "trigger_mark": null
+    },
+    {
+      "deadline_id": "dl_exam_trf3_ojaf_2026",
+      "description": "Data da prova: TRF3 (Oficial de Justica Avaliador Federal)",
+      "deadline_type": "prova",
+      "due_at": "2027-01-31",
+      "days_remaining": 59,
+      "severity": "ordinario",
+      "trigger_mark": null
+    },
+    {
+      "deadline_id": "dl_exam_pcpe_delegado_2026",
+      "description": "Data da prova: Policia Civil de Pernambuco (PCPE) (Delegado de Policia)",
+      "deadline_type": "prova",
+      "due_at": "2027-03-14",
+      "days_remaining": 101,
+      "severity": "ordinario",
+      "trigger_mark": null
+    }
+  ]
+}

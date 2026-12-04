@@ -1,0 +1,127 @@
+schema_version: 1.0.0
+bancas:
+- id: cebraspe
+  name: CEBRASPE
+  url: https://www.cebraspe.org.br/concursos/
+  priority: prioritaria
+  status: ativa
+- id: vunesp
+  name: Fundacao VUNESP
+  url: https://www.vunesp.com.br/
+  priority: prioritaria
+  status: ativa
+- id: fgv
+  name: Fundacao Getulio Vargas (FGV)
+  url: https://conhecimento.fgv.br/concursos
+  priority: prioritaria
+  status: ativa
+- id: fcc
+  name: Fundacao Carlos Chagas (FCC)
+  url: https://www.concursosfcc.com.br/
+  priority: prioritaria
+  status: ativa
+- id: aocp
+  name: Instituto AOCP
+  url: https://www.institutoaocp.org.br/
+  priority: nacional
+  status: ativa
+- id: ibfc
+  name: Instituto IBFC
+  url: https://www.ibfc.org.br/
+  priority: nacional
+  status: ativa
+- id: ibade
+  name: Instituto IBADE
+  url: https://portal.ibade.org.br/
+  priority: nacional
+  status: ativa
+- id: consulplan
+  name: Instituto Consulplan
+  url: https://www.institutoconsulplan.org.br/
+  priority: nacional
+  status: ativa
+- id: cesgranrio
+  name: Fundacao CESGRANRIO
+  url: https://www.cesgranrio.org.br/concursos/
+  priority: nacional
+  status: ativa
+- id: quadrix
+  name: Instituto Quadrix
+  url: https://www.quadrix.org.br/
+  priority: nacional
+  status: ativa
+- id: idecan
+  name: IDECAN
+  url: https://www.idecan.org.br/
+  priority: nacional
+  status: ativa
+- id: access
+  name: Instituto ACCESS
+  url: https://www.access.org.br/
+  priority: nacional
+  status: ativa
+- id: avalia
+  name: Instituto Avalia
+  url: https://www.avalia.org.br/
+  priority: nacional
+  status: ativa
+- id: selecon
+  name: Instituto Selecon
+  url: https://www.selecon.org.br/
+  priority: nacional
+  status: ativa
+- id: fafipa
+  name: Fundacao FAFIPA
+  url: https://www.fundacaofafipa.org.br/
+  priority: nacional
+  status: ativa
+- id: fundatec
+  name: FUNDATEC
+  url: https://www.fundatec.org.br/portal/concursos/
+  priority: nacional
+  status: ativa
+- id: verbena_ufg
+  name: Instituto Verbena/UFG
+  url: https://sistemas.ufg.br/CONCURSOS_WEB/
+  priority: nacional
+  status: ativa
+- id: copeve_ufal
+  name: COPEVE/UFAL
+  url: https://www.copeve.ufal.br/
+  priority: nacional
+  status: ativa
+- id: comperve_ufrn
+  name: COMPERVE/UFRN
+  url: https://comperve.ufrn.br/
+  priority: nacional
+  status: ativa
+- id: cev_uece
+  name: CEV/UECE
+  url: https://www.uece.br/cev/
+  priority: nacional
+  status: ativa
+- id: cops_uel
+  name: COPS/UEL
+  url: https://www.cops.uel.br/
+  priority: nacional
+  status: ativa
+- id: cefetminas
+  name: Fundacao CEFETMINAS
+  url: https://concurso.fundacaocefetminas.org.br/
+  priority: nacional
+  status: ativa
+- id: nosso_rumo
+  name: Instituto Nosso Rumo
+  url: https://www.nossorumo.org.br/
+  priority: nacional
+  status: ativa
+- id: legatus
+  name: Instituto Legatus
+  url: https://www.institutolegatus.com.br/
+  priority: nacional
+  status: ativa
+- id: cefetbahia
+  name: Fundacao CEFETBAHIA
+  url: https://www.fundacaocefetbahia.org.br/
+  priority: prioritaria_ba
+  status: ativa

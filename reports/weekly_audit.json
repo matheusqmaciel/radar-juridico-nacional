@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "run_20261203_084713_baseline",
+  "generated_at": "2026-12-03T08:47:13-03:00",
+  "sources_total": 25,
+  "unrecovered_failures": 1,
+  "opportunities_active": 9,
+  "bahia_municipalities_synced": 10,
+  "trf_audit_targets": [
+    "TRF1",
+    "TRF2",
+    "TRF3",
+    "TRF4",
+    "TRF5",
+    "TRF6"
+  ]
+}

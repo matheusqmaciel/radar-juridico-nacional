@@ -1,0 +1,46 @@
+name: Verificacao Adicional Prazos Criticos e Monitorados (P0)
+
+on:
+  schedule:
+    # 21:00 UTC = 18:00 America/Bahia
+    - cron: "0 21 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: radar-state-lock
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  check-p0:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+      - run: pip install -r requirements.txt
+      - name: Restaurar estado
+        run: |
+          if git ls-remote --exit-code --heads origin state; then
+            git fetch origin state
+            git checkout origin/state -- data/radar.db reports/ || true
+          fi
+      - name: Executar checagem prioritaria
+        run: python main.py --mode online
+      - name: Persistir estado
+        run: |
+          git config user.name "radar-juridico-bot"
+          git config user.email "radar-bot@users.noreply.github.com"
+          git checkout -B state
+          git add -f data/radar.db reports/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(state): checagem P0 $(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+            git push origin state --force-with-lease
+          fi

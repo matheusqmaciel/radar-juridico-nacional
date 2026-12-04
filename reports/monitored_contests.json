@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "run_20261203_084713_baseline",
+  "generated_at": "2026-12-03T08:47:13-03:00",
+  "count": 2,
+  "items": [
+    {
+      "contest_id": "trf3_ojaf_2026",
+      "institution": "TRF3",
+      "unit": "Justica Federal de Sao Paulo (JFSP)",
+      "role": "Oficial de Justica Avaliador Federal",
+      "banca": "Fundacao VUNESP",
+      "edital_number": "01/2026",
+      "candidate_status": "Inscricao realizada (informado pelo candidato)",
+      "official_url": "https://web.trf3.jus.br/noticias/Noticiar/ExibirNoticia/447546-trf3-divulga-edital-de-concurso-para-servidores",
+      "edital_url": "https://www.trf3.jus.br/documentos/sege/RING_-_Concursos/2026/Editais/Edital_01_2026_completo.pdf",
+      "registration_start": "2026-11-04",
+      "registration_end": "2026-11-23",
+      "exam_date": "2027-01-31",
+      "salary_initial_brl": 20013.11,
+      "fee_brl": 160.0,
+      "last_event_summary": null,
+      "last_verified_at": "2026-12-03T08:47:13-03:00",
+      "auth_portal_note": "Confirmacao individual de pagamento e local de prova podem exigir area restrita do candidato na VUNESP",
+      "active": 1
+    },
+    {
+      "contest_id": "pcpe_delegado_2026",
+      "institution": "Policia Civil de Pernambuco (PCPE)",
+      "unit": "Estado de Pernambuco",
+      "role": "Delegado de Policia",
+      "banca": "CEBRASPE",
+      "edital_number": "PCPE 2026",
+      "candidate_status": "Inscricao realizada (informado pelo candidato)",
+      "official_url": "https://www.cebraspe.org.br/concursos/pc_pe_26",
+      "edital_url": "https://www.cebraspe.org.br/policia-civil-de-pernambuco-divulga-concurso-publico-para-agente-delegado-e-escrivao-de-policia/",
+      "registration_start": "2026-10-15",
+      "registration_end": "2026-12-16",
+      "exam_date": "2027-03-14",
+      "salary_initial_brl": 13560.0,
+      "fee_brl": 350.0,
+      "last_event_summary": null,
+      "last_verified_at": "2026-12-03T08:47:13-03:00",
+      "auth_portal_note": "Situacao individual da inscricao e comprovante de pagamento dependem de area autenticada no CEBRASPE",
+      "active": 1
+    }
+  ]
+}

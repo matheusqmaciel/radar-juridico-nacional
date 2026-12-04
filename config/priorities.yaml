@@ -1,0 +1,61 @@
+schema_version: 1.0.0
+supreme_directive: Prioridade absoluta sobre demais radares e automacoes
+scarcity_order:
+- tier: P0
+  name: Concursos inscritos, prazos iminentes e convocacoes
+- tier: P1
+  name: Magistratura Federal (TRF1 a TRF6), MPF, ENAM e demais frentes prioritarias
+- tier: P2
+  name: Descoberta nacional de novos concursos juridicos e docencia com inscricoes abertas ou encerrando
+- tier: P3
+  name: Cobertura reforcada da Bahia e seus 417 municipios
+- tier: P4
+  name: Rodizio nacional de aprofundamento institucional
+- tier: P5
+  name: Auditorias complementares, expansao de fontes e aperfeicoamentos tecnicos
+- tier: P6
+  name: Demais radares, monitoramentos e automacoes nao relacionados a este projeto
+priority_fronts_13:
+- id: trf1
+  name: TRF1
+  category: Magistratura Federal
+- id: trf2
+  name: TRF2
+  category: Magistratura Federal
+- id: trf3
+  name: TRF3
+  category: Magistratura Federal
+- id: trf4
+  name: TRF4
+  category: Magistratura Federal
+- id: trf5
+  name: TRF5
+  category: Magistratura Federal
+- id: trf6
+  name: TRF6
+  category: Magistratura Federal
+- id: mpf
+  name: MPF
+  category: Ministerio Publico Federal
+- id: enam
+  name: ENAM
+  category: Exame Nacional da Magistratura
+- id: enap_agu
+  name: ENAP/AGU
+  category: Advocacia Publica e Gestao Federal
+  members:
+  - AGU
+  - ENAP
+  - CNU
+- id: pge_ba
+  name: PGE-BA
+  category: Advocacia Publica Estadual (BA)
+- id: mpba
+  name: MPBA
+  category: Ministerio Publico Estadual (BA)
+- id: tjba
+  name: TJBA
+  category: Judiciario Estadual (BA)
+- id: prf
+  name: PRF
+  category: Carreira Policial Federal

@@ -1,0 +1,57 @@
+name: Radar Diario (08h00 America/Bahia)
+
+on:
+  schedule:
+    # 09:00 UTC = 06:00 America/Bahia (margem de 2h para garantir disponibilidade antes das 08:00)
+    - cron: "0 9 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: radar-state-lock
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  run-daily-radar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout codigo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Configurar Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Restaurar estado persistente da branch state
+        run: |
+          if git ls-remote --exit-code --heads origin state; then
+            git fetch origin state
+            git checkout origin/state -- data/radar.db reports/ || true
+          fi
+
+      - name: Executar coleta diaria e geracao de relatorios
+        run: python main.py --mode online
+
+      - name: Verificar integridade e backup SQLite
+        run: python scripts/backup_db.py
+
+      - name: Persistir banco e relatorios na branch state
+        run: |
+          git config user.name "radar-juridico-bot"
+          git config user.email "radar-bot@users.noreply.github.com"
+          git checkout -B state
+          git add -f data/radar.db reports/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(state): atualizacao diaria $(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+            git push origin state --force-with-lease
+          fi

@@ -1,0 +1,35 @@
+schema_version: 1.0.0
+graduation:
+  degree: Bacharel em Direito
+  year: 2017
+bar_registration:
+  oab_active: true
+  practice_experience: true
+specializations:
+- area: Direito Processual Civil
+  status: concluida
+- area: Direito Eleitoral
+  status: concluida
+- area: Direito Administrativo
+  status: em_andamento
+masters:
+- area: Saude, Ambiente e Trabalho
+  institution: UFBA
+  status: concluido
+- area: Estado, Governo e Politicas Publicas
+  institution: FLACSO
+  status: concluido
+doctorate: false
+teaching_experience_higher_ed: true
+academic_research_experience: true
+residence:
+  city: Salvador
+  state: BA
+mobility: nacional
+primary_targets:
+- Juiz Federal Substituto
+- Procurador da Republica
+eligibility_policy:
+  never_assume_automatic_match: true
+  mark_doubt_as_conditioned_or_pending: true
+  check_literal_edital_wording: true

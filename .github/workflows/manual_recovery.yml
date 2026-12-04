@@ -1,0 +1,36 @@
+name: Recuperacao Manual e Testes
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Modo de execucao (online ou baseline)"
+        required: true
+        default: "online"
+        type: choice
+        options:
+          - online
+          - baseline
+
+concurrency:
+  group: radar-state-lock
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  manual-run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+      - run: pip install -r requirements.txt
+      - run: python main.py --mode ${{ inputs.mode }}
+      - run: python scripts/backup_db.py

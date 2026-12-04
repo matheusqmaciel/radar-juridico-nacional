@@ -1,0 +1,83 @@
+schema_version: 1.0.0
+groups:
+  magistratura:
+  - Juiz Federal Substituto
+  - Juiz Federal
+  - Juiz de Direito
+  - Juiz do Trabalho
+  - Juiz Federal da Justica Militar
+  - Juiz de Direito da Justica Militar
+  ministerio_publico:
+  - Procurador da Republica
+  - Promotor de Justica
+  - Procurador do Trabalho
+  - Promotor de Justica Militar
+  - Promotor de Justica do DF
+  advocacia_publica:
+  - Advogado da Uniao
+  - Procurador Federal
+  - Procurador da Fazenda Nacional
+  - Procurador do Banco Central
+  - Procurador do Estado
+  - Procurador Municipal
+  - Procurador Legislativo
+  - Procurador Autarquico
+  - Procurador de Universidade Publica
+  - Procurador de Camara Municipal
+  - Procurador de Tribunal de Contas
+  - Assessor Juridico Efetivo
+  - Consultor Juridico
+  defensoria_publica:
+  - Defensor Publico Federal
+  - Defensor Publico Estadual
+  - Defensor Publico do DF
+  policial:
+  - Delegado de Policia Federal
+  - Delegado de Policia Civil
+  - Policial Rodoviario Federal
+  tribunais_meio:
+  - Oficial de Justica Avaliador Federal
+  - Oficial de Justica
+  - Analista Judiciario Area Judiciaria
+  - Analista do Ministerio Publico Direito
+  - Analista de Defensoria Publica Direito
+  - Tecnico Judiciario
+  controle_gestao_legislativo:
+  - Auditor Federal de Controle Externo
+  - Auditor Estadual de Controle Externo
+  - Auditor Municipal de Controle Externo
+  - Auditor Federal de Financas e Controle
+  - Auditor de Controle Interno
+  - Auditor Fiscal
+  - Conselheiro Substituto de Tribunal de Contas
+  - Consultor Legislativo
+  - Analista Legislativo
+  - Especialista em Politicas Publicas e Gestao Governamental
+  - Especialista em Regulacao
+  docencia_juridica:
+  - Professor Efetivo
+  - Professor Substituto
+  - Professor Temporario
+  - Professor Visitante
+  - Professor Adjunto
+  - Professor Assistente
+  - Professor Auxiliar
+  - Professor de Ensino Basico Tecnico e Tecnologico Direito
+teaching_priority_areas:
+- Direito Administrativo
+- Direito Constitucional
+- Direito Eleitoral
+- Direito Processual Civil
+- Direito Publico
+- Teoria Geral do Estado
+- Ciencia Politica
+- Politicas Publicas
+- Sociologia Juridica
+- Direitos Humanos
+- Hermeneutica Juridica
+- Teoria Geral do Direito
+- Direito Municipal
+- Direito da Administracao Publica
+- Direito e Politicas Publicas
+- Direito e Saude
+- Disciplinas Juridicas Interdisciplinares

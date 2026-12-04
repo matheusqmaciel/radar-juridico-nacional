@@ -1,0 +1,76 @@
+schema_version: 1.0.0
+uf: BA
+total_ibge_municipios: 417
+sync_status: parcial_offline_pendente_sincronizacao_ibge
+ibge_api_url: https://servicodados.ibge.gov.br/api/v1/localidades/estados/29/municipios
+sync_script: scripts/sync_ibge_bahia.py
+gazette_aggregators:
+- name: Diario Oficial do Estado da Bahia (EGBA)
+  url: https://dool.egba.ba.gov.br/
+- name: Diario Oficial dos Municipios da Bahia (UPB / IOM)
+  url: https://www.indap.org.br/
+- name: Querido Diario (OKBR) Bahia
+  url: https://queridodiario.ok.org.br/
+- name: PNCP Portal Nacional de Contratacoes Publicas
+  url: https://pncp.gov.br/app/editais
+seeded_priority_municipalities:
+- ibge_code: '2927408'
+  municipality: Salvador
+  region: RMS
+  official_portal_url: https://www.salvador.ba.gov.br/
+  gazette_source: DOM Salvador
+  coverage_status: cobertura_confirmada_seed
+- ibge_code: '2919207'
+  municipality: Lauro de Freitas
+  region: RMS
+  official_portal_url: https://www.laurodefreitas.ba.gov.br/
+  gazette_source: DOM Lauro de Freitas
+  coverage_status: cobertura_parcial
+- ibge_code: '2905701'
+  municipality: Camacari
+  region: RMS
+  official_portal_url: https://www.camacari.ba.gov.br/
+  gazette_source: DOM Camacari
+  coverage_status: cobertura_parcial
+- ibge_code: '2930709'
+  municipality: Simoes Filho
+  region: RMS
+  official_portal_url: https://simoesfilho.ba.gov.br/
+  gazette_source: DOM Simoes Filho
+  coverage_status: cobertura_parcial
+- ibge_code: '2910800'
+  municipality: Feira de Santana
+  region: Portal do Sertao
+  official_portal_url: https://www.feiradesantana.ba.gov.br/
+  gazette_source: DOM Feira de Santana
+  coverage_status: cobertura_parcial
+- ibge_code: '2933307'
+  municipality: Vitoria da Conquista
+  region: Sudoeste Baiano
+  official_portal_url: https://www.pmvc.ba.gov.br/
+  gazette_source: DOM Vitoria da Conquista
+  coverage_status: cobertura_parcial
+- ibge_code: '2913606'
+  municipality: Ilheus
+  region: Litoral Sul
+  official_portal_url: https://www.ilheus.ba.gov.br/
+  gazette_source: DOM Ilheus
+  coverage_status: cobertura_parcial
+- ibge_code: '2914802'
+  municipality: Itabuna
+  region: Litoral Sul
+  official_portal_url: https://www.itabuna.ba.gov.br/
+  gazette_source: DOM Itabuna
+  coverage_status: cobertura_parcial
+- ibge_code: '2918407'
+  municipality: Juazeiro
+  region: Sertao do Sao Francisco
+  official_portal_url: https://www.juazeiro.ba.gov.br/
+  gazette_source: DOM Juazeiro
+  coverage_status: cobertura_parcial
+- ibge_code: '2903201'
+  municipality: Barreiras
+  region: Extremo Oeste
+  official_portal_url: https://barreiras.ba.gov.br/
+  gazette_source: DOM Barreiras
+  coverage_status: cobertura_parcial

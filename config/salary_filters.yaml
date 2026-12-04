@@ -1,0 +1,36 @@
+schema_version: 1.0.0
+residual_floor_brl: 20000.0
+group_a_no_floor:
+- magistratura
+- ministerio_publico
+- advocacia_publica
+- defensoria_publica
+- delegado_policia
+- carreira_juridica
+- procuradoria_municipal
+- concurso_meio_juridico
+- oficial_de_justica
+- analista_judiciario
+- tecnico_judiciario_compativel
+- docencia_juridica
+group_b_floor_20k:
+- controle_externo
+- controle_interno
+- auditor_fiscal
+- legislativo_nao_juridico
+- gestao_politicas_publicas
+- regulacao
+- administrativo_geral
+- residual_superior
+group_c_territorial_exception:
+  uf: BA
+  apply_floor_automatically: false
+  criteria:
+  - convergencia profissional
+  - formacao exigida
+  - compatibilidade com advocacia
+  - conveniencia da lotacao
+rules:
+  use_initial_remuneration_only: true
+  never_use_end_of_career_salary: true
+  register_pending_if_unconfirmed: true

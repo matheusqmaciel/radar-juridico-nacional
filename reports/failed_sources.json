@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "run_20261203_084713_baseline",
+  "generated_at": "2026-12-03T08:47:13-03:00",
+  "unrecovered_count": 1,
+  "items": [
+    {
+      "failure_id": 1,
+      "run_id": "run_20261203_084713_baseline",
+      "source_id": "src_dou_api",
+      "occurred_at": "2026-12-03T08:47:13-03:00",
+      "http_status": null,
+      "error_type": "nao_implementada",
+      "error_message": "Falha de coleta",
+      "recovered": 0,
+      "recovered_at": null,
+      "recovery_run_id": null
+    }
+  ]
+}
