@@ -25,7 +25,7 @@ sources:
   uf: SP
   category: magistratura_e_servidores
   source_type: oficial_primaria
-  url: https://www.trf3.jus.br/concursos
+  url: https://web.trf3.jus.br/noticias/Noticiar/ExibirNoticia/447546-trf3-divulga-edital-de-concurso-para-servidores
   method: http_html
   frequency: diaria
   priority_tier: P0
@@ -125,7 +125,7 @@ sources:
   uf: DF
   category: policial_federal
   source_type: oficial_primaria
-  url: https://www.gov.br/prf/pt-br/acesso-a-informacao/servidores/concursos
+  url: https://www.gov.br/prf/pt-br/acesso-a-informacao/servidores/concursos-e-selecoes
   method: http_html
   frequency: diaria
   priority_tier: P1
@@ -195,7 +195,7 @@ sources:
   uf: BR
   category: diario_oficial
   source_type: oficial_primaria
-  url: https://www.in.gov.br/leiturajornal
+  url: https://www.in.gov.br/web/guest/inicio
   method: http_html
   frequency: diaria
   priority_tier: P2
@@ -205,8 +205,8 @@ sources:
   uf: BR
   category: contratacoes_publicas
   source_type: oficial_primaria
-  url: https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao
-  method: http_json
+  url: https://pncp.gov.br/app/editais
+  method: http_html
   frequency: diaria
   priority_tier: P2
   fallback_source_id: null
@@ -245,7 +245,7 @@ sources:
   uf: BA
   category: docencia_juridica
   source_type: oficial_primaria
-  url: https://selecao.uneb.br/
+  url: https://editais.uneb.br/
   method: http_html
   frequency: diaria
   priority_tier: P3
