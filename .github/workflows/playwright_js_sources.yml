@@ -1,0 +1,49 @@
+name: Coletor Playwright Seletivo (Portais JS/SPA)
+
+on:
+  schedule:
+    # 09:30 UTC = 06:30 America/Bahia (logo apos o Radar Diario)
+    - cron: "30 9 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: radar-state-lock
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  playwright-js:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+      - name: Instalar dependencias e Playwright Chromium
+        run: |
+          pip install -r requirements.txt playwright
+          playwright install chromium
+      - name: Restaurar estado da branch state
+        run: |
+          if git ls-remote --exit-code --heads origin state; then
+            git fetch origin state
+            git checkout origin/state -- data/radar.db reports/ || true
+          fi
+      - name: Executar coletor Playwright seletivo
+        run: python collectors/playwright_collector.py
+      - name: Persistir estado
+        run: |
+          git config user.name "radar-juridico-bot"
+          git config user.email "radar-bot@users.noreply.github.com"
+          git checkout -B state
+          git add -f data/radar.db reports/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(state): playwright seletivo $(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+            git push origin state --force-with-lease
+          fi

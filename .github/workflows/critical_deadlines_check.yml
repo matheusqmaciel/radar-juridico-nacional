@@ -16,7 +16,7 @@ permissions:
 jobs:
   check-p0:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
         with:
@@ -32,8 +32,8 @@ jobs:
             git fetch origin state
             git checkout origin/state -- data/radar.db reports/ || true
           fi
-      - name: Executar checagem prioritaria
-        run: python main.py --mode online
+      - name: Executar checagem rapida P0 e P1
+        run: python main.py --mode online --p0-p1-only
       - name: Persistir estado
         run: |
           git config user.name "radar-juridico-bot"

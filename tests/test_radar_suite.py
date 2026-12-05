@@ -278,5 +278,35 @@ class TestRadarJuridicoBrasil(unittest.TestCase):
         self.assertEqual(res["institution"], "UFBA")
 
 
+
+    def test_21_cobertura_100_por_cento_27_ufs(self):
+        import yaml
+        cfg_path = Path(__file__).resolve().parent.parent / "config/sources.yaml"
+        sources = yaml.safe_load(cfg_path.read_text(encoding="utf-8"))["sources"]
+        ufs_covered = {s.get("uf") for s in sources if s.get("uf") and len(s.get("uf")) == 2 and s.get("uf") != "BR"}
+        self.assertEqual(len(ufs_covered), 27)
+        self.assertGreaterEqual(len(sources), 250)
+
+    def test_22_diarios_interior_bahia_cadastrados(self):
+        import yaml
+        cfg_path = Path(__file__).resolve().parent.parent / "config/sources.yaml"
+        ids = {s["source_id"] for s in yaml.safe_load(cfg_path.read_text(encoding="utf-8"))["sources"]}
+        for required in ("src_ba_doem", "src_ba_procede", "src_ba_indap_upb", "src_querido_diario_bahia"):
+            self.assertIn(required, ids)
+
+    def test_23_config_playwright_seletivo_e_filtro_p0_p1(self):
+        import yaml
+        from main import select_sources_for_day
+        js_path = Path(__file__).resolve().parent.parent / "config/js_sources.yaml"
+        js_doc = yaml.safe_load(js_path.read_text(encoding="utf-8"))
+        self.assertGreaterEqual(len(js_doc["sources"]), 3)
+        p0_p1 = select_sources_for_day(
+            [{"source_id": "a", "priority_tier": "P0"}, {"source_id": "b", "priority_tier": "P4"}],
+            "monday",
+            p0_p1_only=True,
+        )
+        self.assertEqual([s["source_id"] for s in p0_p1], ["a"])
+
+
 if __name__ == "__main__":
     unittest.main()

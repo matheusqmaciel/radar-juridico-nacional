@@ -1,0 +1,27 @@
+schema_version: 1.0.0
+policy: Uso seletivo exclusivamente para portais SPA/JavaScript sem contornar CAPTCHA ou autenticacao
+sources:
+- source_id: src_js_uneb_editais
+  institution: UNEB (Portal Editais SPA)
+  uf: BA
+  category: docencia_juridica
+  source_type: oficial_primaria
+  url: https://editais.uneb.br/
+  wait_selector: body
+  wait_ms: 4000
+- source_id: src_js_pncp_web
+  institution: PNCP Portal Web
+  uf: BR
+  category: contratacoes_publicas
+  source_type: oficial_primaria
+  url: https://pncp.gov.br/app/editais?q=concurso%20publico&status=recebendo_proposta
+  wait_selector: body
+  wait_ms: 5000
+- source_id: src_js_vunesp
+  institution: Fundacao VUNESP
+  uf: BR
+  category: banca_prioritaria
+  source_type: banca_oficial
+  url: https://www.vunesp.com.br/
+  wait_selector: body
+  wait_ms: 4000

@@ -62,9 +62,14 @@ def select_sources_for_day(
     sources: List[Dict[str, Any]],
     day_name: str,
     full_rotation: bool = False,
+    p0_p1_only: bool = False,
 ) -> List[Dict[str, Any]]:
     selected = []
     for s in sources:
+        if p0_p1_only:
+            if s.get("priority_tier") in ("P0", "P1"):
+                selected.append(s)
+            continue
         freq = s.get("frequency", "diaria")
         if freq == "diaria":
             selected.append(s)
@@ -184,6 +189,7 @@ def run_pipeline(
     mode: str = "online",
     db_path: Path = ROOT / "data/radar.db",
     full_rotation: bool = False,
+    p0_p1_only: bool = False,
 ) -> Dict[str, Any]:
     db = RadarDatabase(db_path)
     db.init_schema()
@@ -203,7 +209,7 @@ def run_pipeline(
 
     now = datetime.now(TZ_BAHIA)
     day_name = now.strftime("%A").lower()
-    active_sources = select_sources_for_day(all_sources, day_name, full_rotation=full_rotation)
+    active_sources = select_sources_for_day(all_sources, day_name, full_rotation=full_rotation, p0_p1_only=p0_p1_only)
     run_id = f"run_{now.strftime('%Y%m%d_%H%M%S')}_{mode}"
     win_start, win_end, _ = compute_recovery_window(
         db,
@@ -314,5 +320,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Radar Juridico Brasil")
     parser.add_argument("--mode", choices=["online", "baseline"], default="online")
     parser.add_argument("--full-rotation", action="store_true")
+    parser.add_argument("--p0-p1-only", action="store_true")
     args = parser.parse_args()
-    run_pipeline(mode=args.mode, full_rotation=args.full_rotation)
+    run_pipeline(mode=args.mode, full_rotation=args.full_rotation, p0_p1_only=args.p0_p1_only)
