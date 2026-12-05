@@ -245,7 +245,7 @@ sources:
   uf: BA
   category: docencia_juridica
   source_type: oficial_primaria
-  url: https://editais.uneb.br/
+  url: https://agenciadecomunicacao.uneb.br/
   method: http_html
   frequency: diaria
   priority_tier: P3
