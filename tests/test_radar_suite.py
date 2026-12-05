@@ -201,5 +201,63 @@ class TestRadarJuridicoBrasil(unittest.TestCase):
                 self.assertEqual(parsed["schema_version"], "1.0.0")
 
 
+
+    def test_16_pncp_api_parser_detecta_contratacao_banca(self):
+        from collectors.api_collectors import parse_pncp_items
+        payload = {
+            "data": [
+                {
+                    "objetoCompra": "Contratacao de banca organizadora para realizacao de concurso publico para Procurador Municipal",
+                    "orgaoEntidade": {"cnpj": "12345678000199", "razaoSocial": "Prefeitura Municipal de Ilheus"},
+                    "unidadeOrgao": {"ufSigla": "BA", "municipioNome": "Ilheus"},
+                    "anoCompra": 2026,
+                    "sequencialCompra": 42,
+                    "dataPublicacaoPncp": "2026-12-04T10:00:00",
+                },
+                {
+                    "objetoCompra": "Aquisicao de papel A4 para escritorio",
+                    "orgaoEntidade": {"cnpj": "99999999000100", "razaoSocial": "Orgao Exemplo"},
+                    "unidadeOrgao": {"ufSigla": "SP", "municipioNome": "Campinas"},
+                },
+            ]
+        }
+        items = parse_pncp_items(payload, "src_pncp_api")
+        self.assertEqual(len(items), 1)
+        self.assertEqual(items[0]["uf"], "BA")
+        self.assertTrue(items[0]["is_bahia"])
+        self.assertIn("pncp.gov.br/app/editais/12345678000199/2026/42", items[0]["official_url"])
+
+    def test_17_querido_diario_parser_detecta_procurador_bahia(self):
+        from collectors.api_collectors import parse_querido_diario_items
+        payload = {
+            "gazettes": [
+                {
+                    "territory_id": "2927408",
+                    "territory_name": "Salvador",
+                    "state_code": "BA",
+                    "date": "2026-12-04",
+                    "url": "https://queridodiario.ok.org.br/diario/salvador-2026-12-04.pdf",
+                    "excerpts": ["Abre inscricoes para concurso publico de Procurador Municipal de Salvador."],
+                }
+            ]
+        }
+        items = parse_querido_diario_items(payload, "src_querido_diario_bahia")
+        self.assertEqual(len(items), 1)
+        self.assertTrue(items[0]["is_bahia"])
+        self.assertIn("Procurador Municipal", items[0]["role"])
+
+    def test_18_rodizio_semanal_seleciona_bancas_do_dia_sem_cortar_diarias(self):
+        from main import select_sources_for_day
+        sources = [
+            {"source_id": "s_daily", "frequency": "diaria"},
+            {"source_id": "s_mon", "frequency": "rodizio_semanal", "rotation_day": "monday"},
+            {"source_id": "s_tue", "frequency": "rodizio_semanal", "rotation_day": "tuesday"},
+        ]
+        mon = select_sources_for_day(sources, "monday")
+        self.assertEqual([s["source_id"] for s in mon], ["s_daily", "s_mon"])
+        sun = select_sources_for_day(sources, "sunday")
+        self.assertEqual(len(sun), 3)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -13,6 +13,7 @@ sys.path.insert(0, str(ROOT))
 
 from database.db import RadarDatabase, now_bahia_iso
 from collectors.http_client import ResilientHTTPClient
+from collectors.api_collectors import fetch_pncp_contracts, fetch_querido_diario
 from parsers.html_parser import validate_html_response, extract_links_and_items
 from parsers.text_normalizer import normalize_text, extract_edital_number, extract_currency_values
 from classifiers.opportunity_classifier import classify_opportunity
@@ -56,6 +57,22 @@ def load_yaml(name: str) -> Dict[str, Any]:
         return yaml.safe_load(f)
 
 
+def select_sources_for_day(
+    sources: List[Dict[str, Any]],
+    day_name: str,
+    full_rotation: bool = False,
+) -> List[Dict[str, Any]]:
+    selected = []
+    for s in sources:
+        freq = s.get("frequency", "diaria")
+        if freq == "diaria":
+            selected.append(s)
+        elif freq == "rodizio_semanal":
+            if full_rotation or day_name == "sunday" or s.get("rotation_day") == day_name:
+                selected.append(s)
+    return selected
+
+
 def infer_uf(text: str, default_uf: Optional[str] = None) -> Optional[str]:
     if default_uf and default_uf.upper() in UF_LIST:
         return default_uf.upper()
@@ -90,14 +107,12 @@ def extract_candidate_opportunities_from_links(
         if any(noise == norm_title or norm_title.startswith(noise + " ") for noise in NOISE_TITLES):
             continue
 
-        # Em fontes de docencia, exige menção a professor/docente/edital/direito
         if is_teaching_src:
             if not any(k in norm_title for k in ["professor", "docente", "magisterio", "edital", "selecao", "concurso"]):
                 continue
         else:
             if not any(k in norm_title for k in DISCOVERY_KEYWORDS):
                 continue
-            # Evita links genericos de menu que so contenham a palavra "concurso" ou "edital"
             if norm_title in ("concursos", "editais", "concurso", "edital", "concursos abertos", "concursos previstos"):
                 continue
 
@@ -137,274 +152,101 @@ def extract_candidate_opportunities_from_links(
     return candidates
 
 
-def seed_verified_baseline(db: RadarDatabase, run_id: str, exclusions: List[Dict[str, Any]]) -> Dict[str, int]:
-    baseline_items = [
-        {
-            "institution": "TRF6",
-            "role": "Juiz Federal Substituto",
-            "uf": "MG",
-            "banca": "FGV",
-            "edital_number": "I Concurso TRF6",
-            "edital_year": 2025,
-            "temporal_status": "Em andamento",
-            "source_type": "banca_oficial",
-            "reliability_status": "Confirmado por fonte oficial",
-            "official_url": "https://conhecimento.fgv.br/concursos/trf6",
-            "published_at": "2026-12-02",
-            "requirements": "Bacharel em Direito com 3 anos de atividade juridica e aprovacao no ENAM",
-            "recommended_action": "Acompanhar homologacao e inicio dos preparativos do II Concurso TRF6",
-            "source_ids": ["src_trf6_mag_fgv"],
-        },
-        {
-            "institution": "TRF2",
-            "role": "Juiz Federal Substituto",
-            "uf": "RJ",
-            "banca": "TRF2",
-            "edital_number": "19o Concurso (Edital 118/2026)",
-            "edital_year": 2026,
-            "temporal_status": "Em andamento",
-            "source_type": "oficial_primaria",
-            "reliability_status": "Confirmado por fonte oficial",
-            "official_url": "https://www.trf2.jus.br/trf2/artigo/acma/19o-concurso-para-juiz-federal-substituto-da-2a-regiao",
-            "published_at": "2026-11-25",
-            "requirements": "Bacharel em Direito com 3 anos de atividade juridica e aprovacao no ENAM",
-            "recommended_action": "Certame em fase de prova oral (monitorar futuro 20o concurso)",
-            "source_ids": ["src_trf2_mag"],
-        },
-        {
-            "institution": "TRF5",
-            "role": "Juiz Federal Substituto",
-            "uf": "PE",
-            "banca": "FGV",
-            "edital_number": "XVI Concurso TRF5",
-            "edital_year": 2026,
-            "temporal_status": "Em andamento",
-            "source_type": "banca_oficial",
-            "reliability_status": "Confirmado por fonte oficial",
-            "official_url": "https://conhecimento.fgv.br/concursos/trf5juiz26",
-            "published_at": "2026-08-18",
-            "requirements": "Bacharel em Direito com 3 anos de atividade juridica e aprovacao no ENAM",
-            "recommended_action": "Acompanhar andamentos e resultados na FGV",
-            "source_ids": ["src_trf5_mag_fgv"],
-        },
-        {
-            "institution": "MPF",
-            "role": "Procurador da Republica",
-            "uf": "DF",
-            "banca": "MPF",
-            "edital_number": "31o Concurso",
-            "edital_year": 2026,
-            "vacancies": "58",
-            "salary_initial_brl": 39753.22,
-            "temporal_status": "Em andamento",
-            "source_type": "oficial_primaria",
-            "reliability_status": "Confirmado por fonte oficial",
-            "official_url": "https://www.mpf.mp.br/o-mpf/sobre-o-mpf/estagios-e-concursos/concursos-de-procuradores/31o-concurso",
-            "published_at": "2026-10-08",
-            "requirements": "Bacharel em Direito com 3 anos de atividade juridica",
-            "recommended_action": "Acompanhar publicacoes do 31o concurso e atos preparatorios do 32o",
-            "source_ids": ["src_mpf_31"],
-        },
-        {
-            "institution": "ENAM/ENFAM/CNJ",
-            "role": "Exame Nacional da Magistratura (6o ENAM 2026.2)",
-            "uf": "DF",
-            "banca": "FGV",
-            "edital_number": "02/2026",
-            "edital_year": 2026,
-            "fee_brl": 120.00,
-            "registration_start": "2026-08-25",
-            "registration_end": "2026-09-24",
-            "exam_date": "2026-11-29",
-            "temporal_status": "Em andamento",
-            "source_type": "banca_oficial",
-            "reliability_status": "Confirmado por fonte oficial",
-            "official_url": "https://conhecimento.fgv.br/exames/enam/6exame",
-            "edital_url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital-enam-2026_2_fnl.pdf",
-            "published_at": "2026-11-29",
-            "requirements": "Bacharel em Direito",
-            "recommended_action": "Acompanhar gabaritos, recursos do 6o ENAM e abertura do 7o ENAM (2027.1)",
-            "source_ids": ["src_enam_fgv"],
-        },
-        {
-            "institution": "AGU/ENAP",
-            "role": "Advogado da Uniao, PGFN, Procurador Federal e Procurador do Banco Central",
-            "uf": "DF",
-            "banca": "CEBRASPE",
-            "edital_number": "AGU Unificado 2026 (Regulamento)",
-            "edital_year": 2026,
-            "vacancies": "170",
-            "temporal_status": "Regulamento publicado",
-            "source_type": "secundaria_descoberta",
-            "reliability_status": "Informacao secundaria aguardando confirmacao",
-            "official_url": "https://www.gov.br/agu/pt-br/acesso-a-informacao/servidores/concursos",
-            "published_at": "2026-12-02",
-            "requirements": "Bacharel em Direito, OAB e pratica forense conforme regulamento",
-            "recommended_action": "Confirmar publicacao oficial do regulamento no DOU e monitorar edital iminente",
-            "source_ids": ["src_agu_enap"],
-        },
-        {
-            "institution": "MPBA",
-            "role": "Promotor de Justica Substituto",
-            "uf": "BA",
-            "banca": "A definir (ultimo: CEFETBAHIA)",
-            "edital_number": "Novo concurso anunciado",
-            "edital_year": 2026,
-            "temporal_status": "Preparacao",
-            "source_type": "secundaria_descoberta",
-            "reliability_status": "Informacao secundaria aguardando confirmacao",
-            "official_url": "https://www.mpba.mp.br/concursos",
-            "published_at": "2026-12-02",
-            "requirements": "Bacharel em Direito com 3 anos de atividade juridica",
-            "recommended_action": "Monitorar ata oficial do Conselho Superior do MPBA e formacao de comissao",
-            "source_ids": ["src_mpba"],
-        },
-        {
-            "institution": "PGE-BA",
-            "role": "Analista de Procuradoria (Apoio Juridico)",
-            "uf": "BA",
-            "banca": "FCC",
-            "edital_number": "Dispensa FCC 2026",
-            "edital_year": 2026,
-            "vacancies": "135 (total analistas e assistentes)",
-            "temporal_status": "Banca definida",
-            "source_type": "secundaria_descoberta",
-            "reliability_status": "Informacao secundaria aguardando confirmacao",
-            "official_url": "https://www.pge.ba.gov.br/",
-            "published_at": "2026-10-13",
-            "requirements": "Bacharel em Direito para especialidade de Apoio Juridico",
-            "recommended_action": "Acompanhar publicacao do edital pela FCC no DOE-BA",
-            "source_ids": ["src_pge_ba"],
-        },
-        {
-            "institution": "UEMA",
-            "role": "Professor Substituto de Direito",
-            "uf": "MA",
-            "municipality": "Codo",
-            "banca": "SUCONS/UEMA",
-            "edital_number": "267/2026-SUCONS/UEMA",
-            "edital_year": 2026,
-            "fee_brl": 100.00,
-            "registration_start": "2026-11-25",
-            "registration_end": "2026-12-02",
-            "temporal_status": "Inscricoes encerradas",
-            "is_teaching": True,
-            "source_type": "oficial_primaria",
-            "reliability_status": "Confirmado por fonte oficial",
-            "official_url": "https://concursoseseletivos.uema.br/eventos/detalhes/9353673c-6641-42ef-9638-0ee29d8615f0",
-            "published_at": "2026-11-24",
-            "requirements": "Graduacao em Direito e titulacao conforme edital docente",
-            "recommended_action": "Preservado no historico (inscricoes encerradas em 02/12/2026)",
-            "source_ids": [],
-        },
-    ]
-
-    counts = {"new": 0, "updated": 0}
-    for raw in baseline_items:
-        excluded, exc_reason = check_exclusion(raw, exclusions)
-        classified = classify_opportunity(raw)
+def ingest_candidates(
+    db: RadarDatabase,
+    candidates: List[Dict[str, Any]],
+    exclusions_cfg: List[Dict[str, Any]],
+    run_id: str,
+) -> tuple[int, int]:
+    new_cnt = upd_cnt = 0
+    for cand in candidates:
+        excluded, exc_reason = check_exclusion(cand, exclusions_cfg)
+        classified = classify_opportunity(cand)
+        if not classified.get("passes_salary_filter", True):
+            continue
         classified["is_excluded"] = excluded
         classified["exclusion_reason"] = exc_reason
         _, ev, _ = db.upsert_opportunity(classified, run_id)
         if ev == "nova_oportunidade":
-            counts["new"] += 1
+            new_cnt += 1
         elif ev != "documento_duplicado":
-            counts["updated"] += 1
-    return counts
+            upd_cnt += 1
+    return (new_cnt, upd_cnt)
 
 
-def run_pipeline(mode: str = "online", db_path: Path = ROOT / "data/radar.db") -> Dict[str, Any]:
+def run_pipeline(
+    mode: str = "online",
+    db_path: Path = ROOT / "data/radar.db",
+    full_rotation: bool = False,
+) -> Dict[str, Any]:
     db = RadarDatabase(db_path)
     db.init_schema()
     ok_int, int_msg = db.check_integrity()
     if not ok_int:
         raise RuntimeError(f"Integridade do banco comprometida: {int_msg}")
 
-    sources_cfg = load_yaml("sources.yaml")["sources"]
+    all_sources = load_yaml("sources.yaml")["sources"]
     monitored_cfg = load_yaml("monitored_contests.yaml")["contests"]
     exclusions_cfg = load_yaml("exclusions.yaml")["exclusions"]
-    bahia_cfg = load_yaml("bahia_municipios.yaml")
     limits_cfg = load_yaml("operational_limits.yaml")
 
-    for s in sources_cfg:
+    for s in all_sources:
         db.upsert_source(s)
 
     sync_monitored_contests(db, monitored_cfg)
 
-    ts = now_bahia_iso()
-    with db.conn:
-        for e in exclusions_cfg:
-            db.conn.execute(
-                """INSERT OR IGNORE INTO exclusions (
-                    exclusion_id, scope, institution, career, edital_number, edital_year,
-                    permanent, reversible, reason, needs_confirmation, created_at, active
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)""",
-                (
-                    e["exclusion_id"], e["scope"], e.get("institution"), e.get("career"),
-                    e.get("edital_number"), e.get("edital_year"), int(e.get("permanent", False)),
-                    int(e.get("reversible", True)), e["reason"], int(e.get("needs_confirmation", False)), ts,
-                ),
-            )
-        for m in bahia_cfg["seeded_priority_municipalities"]:
-            db.conn.execute(
-                """INSERT OR IGNORE INTO bahia_territories (
-                    ibge_code, municipality, region, official_portal_url, gazette_source,
-                    monitoring_mechanism, frequency, last_success_at, coverage_status, gaps
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
-                (
-                    m["ibge_code"], m["municipality"], m["region"], m["official_portal_url"],
-                    m["gazette_source"], "coletor_direto_e_agregador", "diaria", None,
-                    m["coverage_status"], "Sincronizacao completa dos 417 municipios via IBGE",
-                ),
-            )
-        for c in monitored_cfg:
-            if c.get("registration_end"):
-                db.conn.execute(
-                    """INSERT OR IGNORE INTO deadlines
-                    (deadline_id, contest_id, deadline_type, due_at, timezone, description, active)
-                    VALUES (?, ?, 'encerramento_inscricoes', ?, 'America/Bahia', ?, 1)""",
-                    (f"dl_reg_{c['contest_id']}", c["contest_id"], c["registration_end"], f"Encerramento inscricoes: {c['institution']} ({c['role']})"),
-                )
-            if c.get("exam_date"):
-                db.conn.execute(
-                    """INSERT OR IGNORE INTO deadlines
-                    (deadline_id, contest_id, deadline_type, due_at, timezone, description, active)
-                    VALUES (?, ?, 'prova', ?, 'America/Bahia', ?, 1)""",
-                    (f"dl_exam_{c['contest_id']}", c["contest_id"], c["exam_date"], f"Data da prova: {c['institution']} ({c['role']})"),
-                )
-
     now = datetime.now(TZ_BAHIA)
-    run_id = f"run_{now.strftime('%Y%m%d_%H%M%S')}_{mode}"
     day_name = now.strftime("%A").lower()
+    active_sources = select_sources_for_day(all_sources, day_name, full_rotation=full_rotation)
+    run_id = f"run_{now.strftime('%Y%m%d_%H%M%S')}_{mode}"
     win_start, win_end, _ = compute_recovery_window(
         db,
         default_rolling_days=limits_cfg["rolling_window_days"],
         initial_start=limits_cfg["initial_retroactive_start_date"],
     )
 
-    db.start_run(run_id, mode, day_name, len(sources_cfg))
+    db.start_run(run_id, mode, day_name, len(active_sources))
 
     attempted = succeeded = partial = failed = 0
     new_cnt = upd_cnt = 0
 
-    if mode == "baseline":
-        base_counts = seed_verified_baseline(db, run_id, exclusions_cfg)
-        new_cnt += base_counts["new"]
-        upd_cnt += base_counts["updated"]
-        for s in sources_cfg:
-            db.record_source_result(
-                s["source_id"], run_id, "nao_implementada" if s["source_id"] == "src_dou_api" else "cobertura_parcial",
-                documents_count=0,
-            )
-            attempted += 1
-            partial += 1
-    else:
+    if mode == "online":
         client = ResilientHTTPClient(
             timeout=limits_cfg["http_timeout_seconds"],
             retry_backoff=limits_cfg["retry_backoff_seconds"],
         )
-        for s in sources_cfg:
+        for s in active_sources:
             attempted += 1
+            method = s.get("method", "http_html")
+
+            if method == "api_pncp":
+                api_res = fetch_pncp_contracts(client, win_start, win_end, s["source_id"])
+                if not api_res["ok"]:
+                    failed += 1
+                    db.record_source_result(s["source_id"], run_id, "falha_temporaria", error_type="pncp_api_error", error_message=api_res.get("error"))
+                    continue
+                n, u = ingest_candidates(db, api_res["opportunities"], exclusions_cfg, run_id)
+                new_cnt += n
+                upd_cnt += u
+                succeeded += 1
+                db.record_source_result(s["source_id"], run_id, "cobertura_confirmada", documents_count=api_res["documents_count"])
+                continue
+
+            if method in ("api_querido_diario_ba", "api_querido_diario_nacional"):
+                api_res = fetch_querido_diario(
+                    client, win_start, win_end, s["source_id"], bahia_only=(method == "api_querido_diario_ba")
+                )
+                if not api_res["ok"]:
+                    failed += 1
+                    db.record_source_result(s["source_id"], run_id, "falha_temporaria", error_type="querido_diario_error", error_message=api_res.get("error"))
+                    continue
+                n, u = ingest_candidates(db, api_res["opportunities"], exclusions_cfg, run_id)
+                new_cnt += n
+                upd_cnt += u
+                succeeded += 1
+                db.record_source_result(s["source_id"], run_id, "cobertura_confirmada", documents_count=api_res["documents_count"])
+                continue
+
             row = db.conn.execute(
                 "SELECT etag, last_modified FROM sources_registry WHERE source_id = ?", (s["source_id"],)
             ).fetchone()
@@ -431,19 +273,9 @@ def run_pipeline(mode: str = "online", db_path: Path = ROOT / "data/radar.db") -
 
             links = extract_links_and_items(res["content"], s["url"])
             candidates = extract_candidate_opportunities_from_links(links, s)
-            for cand in candidates:
-                excluded, exc_reason = check_exclusion(cand, exclusions_cfg)
-                classified = classify_opportunity(cand)
-                if not classified.get("passes_salary_filter", True):
-                    continue
-                classified["is_excluded"] = excluded
-                classified["exclusion_reason"] = exc_reason
-                _, ev, _ = db.upsert_opportunity(classified, run_id)
-                if ev == "nova_oportunidade":
-                    new_cnt += 1
-                elif ev != "documento_duplicado":
-                    upd_cnt += 1
-
+            n, u = ingest_candidates(db, candidates, exclusions_cfg, run_id)
+            new_cnt += n
+            upd_cnt += u
             succeeded += 1
             db.record_source_result(
                 s["source_id"], run_id, "cobertura_confirmada",
@@ -453,7 +285,7 @@ def run_pipeline(mode: str = "online", db_path: Path = ROOT / "data/radar.db") -
 
     stats = {
         "status": "completed",
-        "sources_planned": len(sources_cfg),
+        "sources_planned": len(active_sources),
         "sources_attempted": attempted,
         "sources_succeeded": succeeded,
         "sources_partial": partial,
@@ -462,18 +294,19 @@ def run_pipeline(mode: str = "online", db_path: Path = ROOT / "data/radar.db") -
         "updated_opportunities": upd_cnt,
         "recovery_window_start": win_start,
         "recovery_window_end": win_end,
-        "notes": f"Modo {mode}. Janela retroativa: {win_start} a {win_end}. Novidades detectadas: {new_cnt}.",
+        "notes": f"Modo {mode} ({day_name}). Fontes totais no catalogo: {len(all_sources)}. Novidades: {new_cnt}.",
     }
     db.finish_run(run_id, stats)
     written = generate_all_outputs(db, run_id, ROOT / "reports", stats)
     record_report_delivery_state(db, run_id, stats)
     db.close()
-    logger.info("Execucao %s concluida. Novas: %d | Arquivos: %d", run_id, new_cnt, len(written))
+    logger.info("Execucao %s concluida. Fontes: %d/%d | Novas: %d", run_id, succeeded, attempted, new_cnt)
     return stats
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Radar Juridico Brasil")
     parser.add_argument("--mode", choices=["online", "baseline"], default="online")
+    parser.add_argument("--full-rotation", action="store_true")
     args = parser.parse_args()
-    run_pipeline(mode=args.mode)
+    run_pipeline(mode=args.mode, full_rotation=args.full_rotation)

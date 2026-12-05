@@ -205,8 +205,8 @@ sources:
   uf: BR
   category: contratacoes_publicas
   source_type: oficial_primaria
-  url: https://pncp.gov.br/app/editais
-  method: http_html
+  url: https://pncp.gov.br/api/consulta/v1/contratacoes/publicacao
+  method: api_pncp
   frequency: diaria
   priority_tier: P2
   fallback_source_id: null
@@ -250,3 +250,243 @@ sources:
   frequency: diaria
   priority_tier: P3
   fallback_source_id: src_pci_ba
+- source_id: src_querido_diario_bahia
+  institution: Querido Diario (Municipios da Bahia)
+  uf: BA
+  category: diario_oficial_municipal
+  source_type: oficial_primaria
+  url: https://queridodiario.ok.org.br/api/gazettes
+  method: api_querido_diario_ba
+  frequency: diaria
+  priority_tier: P3
+  fallback_source_id: src_pci_ba
+- source_id: src_querido_diario_nacional
+  institution: Querido Diario (Municipios Nacional)
+  uf: BR
+  category: diario_oficial_municipal
+  source_type: oficial_primaria
+  url: https://queridodiario.ok.org.br/api/gazettes
+  method: api_querido_diario_nacional
+  frequency: diaria
+  priority_tier: P2
+  fallback_source_id: src_pci_nacional
+- source_id: src_banca_aocp
+  institution: Instituto AOCP
+  uf: BR
+  category: banca_nacional_rodizio
+  source_type: banca_oficial
+  url: https://www.institutoaocp.org.br/
+  method: http_html
+  frequency: rodizio_semanal
+  rotation_day: monday
+  priority_tier: P4
+  fallback_source_id: src_pci_nacional
+- source_id: src_banca_ibfc
+  institution: Instituto IBFC
+  uf: BR
+  category: banca_nacional_rodizio
+  source_type: banca_oficial
+  url: https://www.ibfc.org.br/
+  method: http_html
+  frequency: rodizio_semanal
+  rotation_day: tuesday
+  priority_tier: P4
+  fallback_source_id: src_pci_nacional
+- source_id: src_banca_ibade
+  institution: Instituto IBADE
+  uf: BR
+  category: banca_nacional_rodizio
+  source_type: banca_oficial
+  url: https://portal.ibade.org.br/
+  method: http_html
+  frequency: rodizio_semanal
+  rotation_day: wednesday
+  priority_tier: P4
+  fallback_source_id: src_pci_nacional
+- source_id: src_banca_consulplan
+  institution: Instituto Consulplan
+  uf: BR
+  category: banca_nacional_rodizio
+  source_type: banca_oficial
+  url: https://www.institutoconsulplan.org.br/
+  method: http_html
+  frequency: rodizio_semanal
+  rotation_day: thursday
+  priority_tier: P4
+  fallback_source_id: src_pci_nacional
+- source_id: src_banca_cesgranrio
+  institution: Fundacao CESGRANRIO
+  uf: BR
+  category: banca_nacional_rodizio
+  source_type: banca_oficial
+  url: https://www.cesgranrio.org.br/concursos/
+  method: http_html
+  frequency: rodizio_semanal
+  rotation_day: friday
+  priority_tier: P4
+  fallback_source_id: src_pci_nacional
+- source_id: src_banca_quadrix
+  institution: Instituto Quadrix
+  uf: BR
+  category: banca_nacional_rodizio
+  source_type: banca_oficial
+  url: https://www.quadrix.org.br/
+  method: http_html
+  frequency: rodizio_semanal
+  rotation_day: saturday
+  priority_tier: P4
+  fallback_source_id: src_pci_nacional
+- source_id: src_banca_idecan
+  institution: IDECAN
+  uf: BR
+  category: banca_nacional_rodizio
+  source_type: banca_oficial
+  url: https://www.idecan.org.br/
+  method: http_html
+  frequency: rodizio_semanal
+  rotation_day: monday
+  priority_tier: P4
+  fallback_source_id: src_pci_nacional
+- source_id: src_banca_access
+  institution: Instituto ACCESS
+  uf: BR
+  category: banca_nacional_rodizio
+  source_type: banca_oficial
+  url: https://www.access.org.br/
+  method: http_html
+  frequency: rodizio_semanal
+  rotation_day: tuesday
+  priority_tier: P4
+  fallback_source_id: src_pci_nacional
+- source_id: src_banca_avalia
+  institution: Instituto Avalia
+  uf: BR
+  category: banca_nacional_rodizio
+  source_type: banca_oficial
+  url: https://www.avalia.org.br/
+  method: http_html
+  frequency: rodizio_semanal
+  rotation_day: wednesday
+  priority_tier: P4
+  fallback_source_id: src_pci_nacional
+- source_id: src_banca_selecon
+  institution: Instituto Selecon
+  uf: BR
+  category: banca_nacional_rodizio
+  source_type: banca_oficial
+  url: https://www.selecon.org.br/
+  method: http_html
+  frequency: rodizio_semanal
+  rotation_day: thursday
+  priority_tier: P4
+  fallback_source_id: src_pci_nacional
+- source_id: src_banca_fafipa
+  institution: Fundacao FAFIPA
+  uf: BR
+  category: banca_nacional_rodizio
+  source_type: banca_oficial
+  url: https://www.fundacaofafipa.org.br/
+  method: http_html
+  frequency: rodizio_semanal
+  rotation_day: friday
+  priority_tier: P4
+  fallback_source_id: src_pci_nacional
+- source_id: src_banca_fundatec
+  institution: FUNDATEC
+  uf: BR
+  category: banca_nacional_rodizio
+  source_type: banca_oficial
+  url: https://www.fundatec.org.br/portal/concursos/
+  method: http_html
+  frequency: rodizio_semanal
+  rotation_day: saturday
+  priority_tier: P4
+  fallback_source_id: src_pci_nacional
+- source_id: src_banca_verbena_ufg
+  institution: Instituto Verbena/UFG
+  uf: BR
+  category: banca_nacional_rodizio
+  source_type: banca_oficial
+  url: https://sistemas.ufg.br/CONCURSOS_WEB/
+  method: http_html
+  frequency: rodizio_semanal
+  rotation_day: monday
+  priority_tier: P4
+  fallback_source_id: src_pci_nacional
+- source_id: src_banca_copeve_ufal
+  institution: COPEVE/UFAL
+  uf: BR
+  category: banca_nacional_rodizio
+  source_type: banca_oficial
+  url: https://www.copeve.ufal.br/
+  method: http_html
+  frequency: rodizio_semanal
+  rotation_day: tuesday
+  priority_tier: P4
+  fallback_source_id: src_pci_nacional
+- source_id: src_banca_comperve_ufrn
+  institution: COMPERVE/UFRN
+  uf: BR
+  category: banca_nacional_rodizio
+  source_type: banca_oficial
+  url: https://comperve.ufrn.br/
+  method: http_html
+  frequency: rodizio_semanal
+  rotation_day: wednesday
+  priority_tier: P4
+  fallback_source_id: src_pci_nacional
+- source_id: src_banca_cev_uece
+  institution: CEV/UECE
+  uf: BR
+  category: banca_nacional_rodizio
+  source_type: banca_oficial
+  url: https://www.uece.br/cev/
+  method: http_html
+  frequency: rodizio_semanal
+  rotation_day: thursday
+  priority_tier: P4
+  fallback_source_id: src_pci_nacional
+- source_id: src_banca_cops_uel
+  institution: COPS/UEL
+  uf: BR
+  category: banca_nacional_rodizio
+  source_type: banca_oficial
+  url: https://www.cops.uel.br/
+  method: http_html
+  frequency: rodizio_semanal
+  rotation_day: friday
+  priority_tier: P4
+  fallback_source_id: src_pci_nacional
+- source_id: src_banca_cefetminas
+  institution: Fundacao CEFETMINAS
+  uf: BR
+  category: banca_nacional_rodizio
+  source_type: banca_oficial
+  url: https://concurso.fundacaocefetminas.org.br/
+  method: http_html
+  frequency: rodizio_semanal
+  rotation_day: saturday
+  priority_tier: P4
+  fallback_source_id: src_pci_nacional
+- source_id: src_banca_nosso_rumo
+  institution: Instituto Nosso Rumo
+  uf: BR
+  category: banca_nacional_rodizio
+  source_type: banca_oficial
+  url: https://www.nossorumo.org.br/
+  method: http_html
+  frequency: rodizio_semanal
+  rotation_day: monday
+  priority_tier: P4
+  fallback_source_id: src_pci_nacional
+- source_id: src_banca_legatus
+  institution: Instituto Legatus
+  uf: BR
+  category: banca_nacional_rodizio
+  source_type: banca_oficial
+  url: https://www.institutolegatus.com.br/
+  method: http_html
+  frequency: rodizio_semanal
+  rotation_day: tuesday
+  priority_tier: P4
+  fallback_source_id: src_pci_nacional
