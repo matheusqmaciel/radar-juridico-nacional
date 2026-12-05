@@ -1,19 +1,19 @@
 {
   "schema_version": "1.0.0",
-  "run_id": "run_20261203_084713_baseline",
-  "generated_at": "2026-12-03T08:47:13-03:00",
+  "run_id": "run_20261205_064436_online",
+  "generated_at": "2026-12-05T06:57:10-03:00",
   "status": "completed",
   "stats": {
     "status": "completed",
-    "sources_planned": 25,
-    "sources_attempted": 25,
-    "sources_succeeded": 0,
-    "sources_partial": 25,
-    "sources_failed": 0,
-    "new_opportunities": 9,
-    "updated_opportunities": 0,
-    "recovery_window_start": "2026-11-15",
-    "recovery_window_end": "2026-12-03",
-    "notes": "Modo baseline. Janela retroativa: 2026-11-15 a 2026-12-03."
+    "sources_planned": 40,
+    "sources_attempted": 40,
+    "sources_succeeded": 26,
+    "sources_partial": 0,
+    "sources_failed": 14,
+    "new_opportunities": 216,
+    "updated_opportunities": 4,
+    "recovery_window_start": "2026-11-21",
+    "recovery_window_end": "2026-12-05",
+    "notes": "Modo online (saturday). Fontes totais no catalogo: 117. Novidades: 216."
   }
 }
