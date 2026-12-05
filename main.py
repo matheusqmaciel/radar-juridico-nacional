@@ -14,6 +14,7 @@ sys.path.insert(0, str(ROOT))
 from database.db import RadarDatabase, now_bahia_iso
 from collectors.http_client import ResilientHTTPClient
 from collectors.api_collectors import fetch_pncp_contracts, fetch_querido_diario
+from collectors.pdf_enricher import enrich_opportunity_from_pdf
 from parsers.html_parser import validate_html_response, extract_links_and_items
 from parsers.text_normalizer import normalize_text, extract_edital_number, extract_currency_values
 from classifiers.opportunity_classifier import classify_opportunity
@@ -157,9 +158,14 @@ def ingest_candidates(
     candidates: List[Dict[str, Any]],
     exclusions_cfg: List[Dict[str, Any]],
     run_id: str,
+    client: Any = None,
+    pdf_budget: Optional[List[int]] = None,
 ) -> tuple[int, int]:
     new_cnt = upd_cnt = 0
     for cand in candidates:
+        if client is not None and pdf_budget is not None and pdf_budget[0] > 0 and cand.get('edital_url'):
+            cand = enrich_opportunity_from_pdf(cand, client, ROOT / 'data/pdfs')
+            pdf_budget[0] -= 1
         excluded, exc_reason = check_exclusion(cand, exclusions_cfg)
         classified = classify_opportunity(cand)
         if not classified.get("passes_salary_filter", True):
@@ -273,7 +279,7 @@ def run_pipeline(
 
             links = extract_links_and_items(res["content"], s["url"])
             candidates = extract_candidate_opportunities_from_links(links, s)
-            n, u = ingest_candidates(db, candidates, exclusions_cfg, run_id)
+            n, u = ingest_candidates(db, candidates, exclusions_cfg, run_id, client=client, pdf_budget=[5])
             new_cnt += n
             upd_cnt += u
             succeeded += 1

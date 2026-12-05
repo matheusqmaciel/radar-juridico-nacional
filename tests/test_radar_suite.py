@@ -259,5 +259,24 @@ class TestRadarJuridicoBrasil(unittest.TestCase):
         self.assertEqual(len(sun), 3)
 
 
+
+    def test_19_cobertura_completa_rodizio_6_dias_e_11_instituicoes_bahia(self):
+        import yaml
+        cfg_path = Path(__file__).resolve().parent.parent / "config/sources.yaml"
+        doc = yaml.safe_load(cfg_path.read_text(encoding="utf-8"))
+        sources = doc["sources"]
+        self.assertGreaterEqual(len(sources), 115)
+        rot_days = {s.get("rotation_day") for s in sources if s.get("frequency") == "rodizio_semanal"}
+        self.assertEqual(rot_days, {"monday", "tuesday", "wednesday", "thursday", "friday", "saturday"})
+        ba_teaching_ids = {s["source_id"] for s in sources if s.get("category") == "docencia_juridica" and s.get("uf") == "BA"}
+        self.assertGreaterEqual(len(ba_teaching_ids), 11)
+
+    def test_20_enriquecedor_pdf_ignora_url_sem_pdf_com_seguranca(self):
+        from collectors.pdf_enricher import enrich_opportunity_from_pdf
+        opp = {"institution": "UFBA", "role": "Professor", "official_url": "https://concursos.ufba.br/"}
+        res = enrich_opportunity_from_pdf(opp, client=None, pdf_dir=Path(self.tmpdir.name))
+        self.assertEqual(res["institution"], "UFBA")
+
+
 if __name__ == "__main__":
     unittest.main()
