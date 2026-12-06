@@ -1,19 +1,19 @@
 {
   "schema_version": "1.0.0",
-  "run_id": "run_20261203_084713_baseline",
-  "generated_at": "2026-12-03T08:47:13-03:00",
+  "run_id": "run_20261206_084150_online",
+  "generated_at": "2026-12-06T08:51:33-03:00",
   "status": "completed",
   "stats": {
     "status": "completed",
-    "sources_planned": 25,
-    "sources_attempted": 25,
-    "sources_succeeded": 0,
-    "sources_partial": 25,
-    "sources_failed": 0,
-    "new_opportunities": 9,
-    "updated_opportunities": 0,
-    "recovery_window_start": "2026-11-15",
-    "recovery_window_end": "2026-12-03",
-    "notes": "Modo baseline. Janela retroativa: 2026-11-15 a 2026-12-03."
+    "sources_planned": 260,
+    "sources_attempted": 260,
+    "sources_succeeded": 117,
+    "sources_partial": 0,
+    "sources_failed": 143,
+    "new_opportunities": 1066,
+    "updated_opportunities": 4,
+    "recovery_window_start": "2026-11-22",
+    "recovery_window_end": "2026-12-06",
+    "notes": "Modo online (sunday). Coleta paralela 4x. Catalogo total: 260. Novidades: 1066."
   }
 }
