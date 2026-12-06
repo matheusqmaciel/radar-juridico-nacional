@@ -2808,3 +2808,23 @@ sources:
   priority_tier: P4
   fallback_source_id: src_pci_nacional
   rotation_day: saturday
+- source_id: src_ppgd_ufba_doutorado
+  institution: UFBA (PPGD Doutorado em Direito)
+  uf: BA
+  category: pos_graduacao_doutorado
+  source_type: oficial_primaria
+  url: https://ppgd.ufba.br/pt-br
+  method: http_html
+  frequency: diaria
+  priority_tier: P1
+  fallback_source_id: src_fdufba_noticias
+- source_id: src_fdufba_noticias
+  institution: UFBA (Faculdade de Direito)
+  uf: BA
+  category: pos_graduacao_doutorado
+  source_type: oficial_primaria
+  url: https://direito.ufba.br/
+  method: http_html
+  frequency: diaria
+  priority_tier: P1
+  fallback_source_id: src_ufba_docencia

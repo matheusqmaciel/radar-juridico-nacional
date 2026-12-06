@@ -1,10 +1,11 @@
 import argparse
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import logging
 import re
 import sys
 from datetime import datetime
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 from zoneinfo import ZoneInfo
 import yaml
 
@@ -42,6 +43,11 @@ DISCOVERY_KEYWORDS = [
     "defensoria", "procuradoria", "enam", "agu", "trf", "trt", "tre", "tj",
     "mpf", "mpe", "pge", "pgm", "dpe", "dpu", "prf", "policia civil",
     "policia federal", "professor", "docente", "direito", "concurso", "edital",
+]
+
+DOUTORADO_KEYWORDS = [
+    "doutorado", "aluno regular", "aluno especial", "selecao", "edital",
+    "pos-graduacao", "ppgd", "mestrado e doutorado", "matricula especial",
 ]
 
 NOISE_TITLES = [
@@ -100,6 +106,7 @@ def extract_candidate_opportunities_from_links(
     seen_urls: set[str] = set()
     src_cat = source.get("category", "")
     is_teaching_src = src_cat == "docencia_juridica"
+    is_phd_src = src_cat == "pos_graduacao_doutorado"
 
     for item in links:
         title = (item.get("title") or "").strip()
@@ -113,7 +120,10 @@ def extract_candidate_opportunities_from_links(
         if any(noise == norm_title or norm_title.startswith(noise + " ") for noise in NOISE_TITLES):
             continue
 
-        if is_teaching_src:
+        if is_phd_src:
+            if not any(k in norm_title for k in DOUTORADO_KEYWORDS):
+                continue
+        elif is_teaching_src:
             if not any(k in norm_title for k in ["professor", "docente", "magisterio", "edital", "selecao", "concurso"]):
                 continue
         else:
@@ -126,7 +136,7 @@ def extract_candidate_opportunities_from_links(
         edital_num = extract_edital_number(title) or None
         salaries = extract_currency_values(title)
         uf = infer_uf(title, source.get("uf"))
-        is_teaching = is_teaching_src or any(k in norm_title for k in ["professor", "docente", "magisterio"])
+        is_teaching = is_teaching_src or is_phd_src or any(k in norm_title for k in ["professor", "docente", "magisterio"])
         temporal = "Inscricoes abertas" if "aberto" in norm_title or "aberta" in norm_title else "Edital publicado"
         if any(k in norm_title for k in ["comissao", "autorizad", "previsto", "banca", "dispensa"]):
             temporal = "Preparacao"
@@ -135,7 +145,7 @@ def extract_candidate_opportunities_from_links(
 
         candidates.append({
             "institution": source["institution"] if source.get("uf") != "BR" else title[:70],
-            "role": title[:140],
+            "role": f"PPGD/UFBA Doutorado (Regular/Especial): {title[:110]}" if is_phd_src else title[:140],
             "uf": uf,
             "banca": source["institution"] if source.get("source_type") == "banca_oficial" else None,
             "edital_number": edital_num or f"LINK_{abs(hash(url)) % 1000000}",
@@ -148,8 +158,8 @@ def extract_candidate_opportunities_from_links(
             "official_url": url,
             "edital_url": url if url.lower().endswith(".pdf") else None,
             "published_at": datetime.now(TZ_BAHIA).date().isoformat(),
-            "requirements": "",
-            "recommended_action": "Abrir link oficial e confirmar requisitos literais do edital",
+            "requirements": "Selecao PPGD/UFBA Doutorado em Direito (aluno regular ou especial)" if is_phd_src else "",
+            "recommended_action": "Conferir edital no PPGD/UFBA (aluno regular ou especial)" if is_phd_src else "Abrir link oficial e confirmar requisitos literais do edital",
             "source_ids": [source["source_id"]],
         })
         if len(candidates) >= max_items:
@@ -165,11 +175,11 @@ def ingest_candidates(
     run_id: str,
     client: Any = None,
     pdf_budget: Optional[List[int]] = None,
-) -> tuple[int, int]:
+) -> Tuple[int, int]:
     new_cnt = upd_cnt = 0
     for cand in candidates:
-        if client is not None and pdf_budget is not None and pdf_budget[0] > 0 and cand.get('edital_url'):
-            cand = enrich_opportunity_from_pdf(cand, client, ROOT / 'data/pdfs')
+        if client is not None and pdf_budget is not None and pdf_budget[0] > 0 and cand.get("edital_url"):
+            cand = enrich_opportunity_from_pdf(cand, client, ROOT / "data/pdfs")
             pdf_budget[0] -= 1
         excluded, exc_reason = check_exclusion(cand, exclusions_cfg)
         classified = classify_opportunity(cand)
@@ -183,6 +193,32 @@ def ingest_candidates(
         elif ev != "documento_duplicado":
             upd_cnt += 1
     return (new_cnt, upd_cnt)
+
+
+def _fetch_single_source(
+    source: Dict[str, Any],
+    etag: Optional[str],
+    last_modified: Optional[str],
+    win_start: str,
+    win_end: str,
+    timeout: int,
+    retry_backoff: List[int],
+) -> Dict[str, Any]:
+    client = ResilientHTTPClient(timeout=timeout, retry_backoff=retry_backoff)
+    method = source.get("method", "http_html")
+
+    if method == "api_pncp":
+        api_res = fetch_pncp_contracts(client, win_start, win_end, source["source_id"])
+        return {"source": source, "kind": "api", "api_res": api_res, "error_type": "pncp_api_error"}
+
+    if method in ("api_querido_diario_ba", "api_querido_diario_nacional"):
+        api_res = fetch_querido_diario(
+            client, win_start, win_end, source["source_id"], bahia_only=(method == "api_querido_diario_ba")
+        )
+        return {"source": source, "kind": "api", "api_res": api_res, "error_type": "querido_diario_error"}
+
+    res = client.fetch(source["url"], etag=etag, last_modified=last_modified)
+    return {"source": source, "kind": "html", "res": res}
 
 
 def run_pipeline(
@@ -223,77 +259,90 @@ def run_pipeline(
     new_cnt = upd_cnt = 0
 
     if mode == "online":
-        client = ResilientHTTPClient(
-            timeout=limits_cfg["http_timeout_seconds"],
-            retry_backoff=limits_cfg["retry_backoff_seconds"],
-        )
+        timeout = int(limits_cfg.get("http_timeout_seconds", 12))
+        backoff = list(limits_cfg.get("retry_backoff_seconds", [2, 5]))
+        max_workers = int(limits_cfg.get("max_concurrent_requests", 4))
+        shared_pdf_client = ResilientHTTPClient(timeout=timeout, retry_backoff=backoff)
+        pdf_budget = [5]
+
+        # Pre-carrega ETag e Last-Modified antes das threads
+        cache_meta: Dict[str, Tuple[Optional[str], Optional[str]]] = {}
         for s in active_sources:
-            attempted += 1
-            method = s.get("method", "http_html")
-
-            if method == "api_pncp":
-                api_res = fetch_pncp_contracts(client, win_start, win_end, s["source_id"])
-                if not api_res["ok"]:
-                    failed += 1
-                    db.record_source_result(s["source_id"], run_id, "falha_temporaria", error_type="pncp_api_error", error_message=api_res.get("error"))
-                    continue
-                n, u = ingest_candidates(db, api_res["opportunities"], exclusions_cfg, run_id)
-                new_cnt += n
-                upd_cnt += u
-                succeeded += 1
-                db.record_source_result(s["source_id"], run_id, "cobertura_confirmada", documents_count=api_res["documents_count"])
-                continue
-
-            if method in ("api_querido_diario_ba", "api_querido_diario_nacional"):
-                api_res = fetch_querido_diario(
-                    client, win_start, win_end, s["source_id"], bahia_only=(method == "api_querido_diario_ba")
-                )
-                if not api_res["ok"]:
-                    failed += 1
-                    db.record_source_result(s["source_id"], run_id, "falha_temporaria", error_type="querido_diario_error", error_message=api_res.get("error"))
-                    continue
-                n, u = ingest_candidates(db, api_res["opportunities"], exclusions_cfg, run_id)
-                new_cnt += n
-                upd_cnt += u
-                succeeded += 1
-                db.record_source_result(s["source_id"], run_id, "cobertura_confirmada", documents_count=api_res["documents_count"])
-                continue
-
             row = db.conn.execute(
                 "SELECT etag, last_modified FROM sources_registry WHERE source_id = ?", (s["source_id"],)
             ).fetchone()
-            res = client.fetch(s["url"], etag=row["etag"] if row else None, last_modified=row["last_modified"] if row else None)
-            if not res["ok"]:
-                failed += 1
-                db.record_source_result(
-                    s["source_id"], run_id, "falha_temporaria",
-                    http_status=res.get("status_code"), error_type="http_error", error_message=res.get("error"),
-                )
-                continue
-            if res["not_modified"]:
-                succeeded += 1
-                db.record_source_result(s["source_id"], run_id, "cobertura_confirmada")
-                continue
-            valid, reason = validate_html_response(res["content"])
-            if not valid:
-                failed += 1
-                db.record_source_result(
-                    s["source_id"], run_id, "falha_temporaria",
-                    http_status=res.get("status_code"), error_type=reason, error_message=f"Validacao rejeitada: {reason}",
-                )
-                continue
+            cache_meta[s["source_id"]] = (row["etag"], row["last_modified"]) if row else (None, None)
 
-            links = extract_links_and_items(res["content"], s["url"])
-            candidates = extract_candidate_opportunities_from_links(links, s)
-            n, u = ingest_candidates(db, candidates, exclusions_cfg, run_id, client=client, pdf_budget=[5])
-            new_cnt += n
-            upd_cnt += u
-            succeeded += 1
-            db.record_source_result(
-                s["source_id"], run_id, "cobertura_confirmada",
-                etag=res.get("etag"), last_modified=res.get("last_modified"),
-                content_hash=res.get("content_hash"), documents_count=len(links),
-            )
+        with ThreadPoolExecutor(max_workers=max_workers) as executor:
+            futures = [
+                executor.submit(
+                    _fetch_single_source,
+                    s,
+                    cache_meta[s["source_id"]][0],
+                    cache_meta[s["source_id"]][1],
+                    win_start,
+                    win_end,
+                    timeout,
+                    backoff,
+                )
+                for s in active_sources
+            ]
+
+            for fut in as_completed(futures):
+                attempted += 1
+                outcome = fut.result()
+                s = outcome["source"]
+
+                if outcome["kind"] == "api":
+                    api_res = outcome["api_res"]
+                    if not api_res["ok"]:
+                        failed += 1
+                        db.record_source_result(
+                            s["source_id"], run_id, "falha_temporaria",
+                            error_type=outcome["error_type"], error_message=api_res.get("error"),
+                        )
+                        continue
+                    n, u = ingest_candidates(db, api_res["opportunities"], exclusions_cfg, run_id)
+                    new_cnt += n
+                    upd_cnt += u
+                    succeeded += 1
+                    db.record_source_result(
+                        s["source_id"], run_id, "cobertura_confirmada", documents_count=api_res["documents_count"]
+                    )
+                    continue
+
+                res = outcome["res"]
+                if not res["ok"]:
+                    failed += 1
+                    db.record_source_result(
+                        s["source_id"], run_id, "falha_temporaria",
+                        http_status=res.get("status_code"), error_type="http_error", error_message=res.get("error"),
+                    )
+                    continue
+                if res["not_modified"]:
+                    succeeded += 1
+                    db.record_source_result(s["source_id"], run_id, "cobertura_confirmada")
+                    continue
+                valid, reason = validate_html_response(res["content"])
+                if not valid:
+                    failed += 1
+                    db.record_source_result(
+                        s["source_id"], run_id, "falha_temporaria",
+                        http_status=res.get("status_code"), error_type=reason, error_message=f"Validacao rejeitada: {reason}",
+                    )
+                    continue
+
+                links = extract_links_and_items(res["content"], s["url"])
+                candidates = extract_candidate_opportunities_from_links(links, s)
+                n, u = ingest_candidates(db, candidates, exclusions_cfg, run_id, client=shared_pdf_client, pdf_budget=pdf_budget)
+                new_cnt += n
+                upd_cnt += u
+                succeeded += 1
+                db.record_source_result(
+                    s["source_id"], run_id, "cobertura_confirmada",
+                    etag=res.get("etag"), last_modified=res.get("last_modified"),
+                    content_hash=res.get("content_hash"), documents_count=len(links),
+                )
 
     stats = {
         "status": "completed",
@@ -306,7 +355,7 @@ def run_pipeline(
         "updated_opportunities": upd_cnt,
         "recovery_window_start": win_start,
         "recovery_window_end": win_end,
-        "notes": f"Modo {mode} ({day_name}). Fontes totais no catalogo: {len(all_sources)}. Novidades: {new_cnt}.",
+        "notes": f"Modo {mode} ({day_name}). Coleta paralela 4x. Catalogo total: {len(all_sources)}. Novidades: {new_cnt}.",
     }
     db.finish_run(run_id, stats)
     written = generate_all_outputs(db, run_id, ROOT / "reports", stats)

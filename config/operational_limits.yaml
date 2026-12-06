@@ -1,10 +1,9 @@
 schema_version: 1.0.0
-http_timeout_seconds: 25
-max_retries: 3
+http_timeout_seconds: 12
+max_retries: 2
 retry_backoff_seconds:
 - 2
 - 5
-- 12
 max_concurrent_requests: 4
 max_pdf_size_mb: 25
 max_run_duration_minutes: 18

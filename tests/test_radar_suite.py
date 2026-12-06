@@ -308,5 +308,20 @@ class TestRadarJuridicoBrasil(unittest.TestCase):
         self.assertEqual([s["source_id"] for s in p0_p1], ["a"])
 
 
+
+    def test_24_ppgd_ufba_doutorado_regular_e_especial(self):
+        from main import extract_candidate_opportunities_from_links
+        links = [
+            {"title": "Edital PPGD/UFBA 01/2027 Selecao Doutorado em Direito Aluno Regular", "url": "https://ppgd.ufba.br/pt-br/edital-regular"},
+            {"title": "Inscricoes abertas para Aluno Especial PPGD/UFBA 2027.1", "url": "https://ppgd.ufba.br/pt-br/aluno-especial"},
+            {"title": "Contato", "url": "https://ppgd.ufba.br/pt-br/contato"},
+        ]
+        src = {"source_id": "src_ppgd_ufba_doutorado", "institution": "UFBA (PPGD Doutorado em Direito)", "uf": "BA", "category": "pos_graduacao_doutorado", "source_type": "oficial_primaria"}
+        cands = extract_candidate_opportunities_from_links(links, src)
+        self.assertEqual(len(cands), 2)
+        self.assertTrue(all(c["is_bahia"] for c in cands))
+        self.assertTrue(any("Regular" in c["role"] for c in cands))
+
+
 if __name__ == "__main__":
     unittest.main()
