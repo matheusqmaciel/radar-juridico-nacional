@@ -323,5 +323,19 @@ class TestRadarJuridicoBrasil(unittest.TestCase):
         self.assertTrue(any("Regular" in c["role"] for c in cands))
 
 
+
+    def test_25_drive_sync_sem_segredos_nao_quebra_pipeline(self):
+        import os
+        from scripts.sync_to_drive import sync_reports_to_drive
+        prev = os.environ.pop("GDRIVE_SERVICE_ACCOUNT_JSON", None)
+        try:
+            res = sync_reports_to_drive()
+            self.assertTrue(res["skipped"])
+            self.assertEqual(res["synced"], 0)
+        finally:
+            if prev is not None:
+                os.environ["GDRIVE_SERVICE_ACCOUNT_JSON"] = prev
+
+
 if __name__ == "__main__":
     unittest.main()
