@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "run_id": "run_20261203_084713_baseline",
-  "generated_at": "2026-12-03T08:47:13-03:00",
+  "run_id": "run_20261212_074130_playwright",
+  "generated_at": "2026-12-12T07:42:13-03:00",
   "count": 2,
   "items": [
     {
@@ -20,7 +20,7 @@
       "salary_initial_brl": 20013.11,
       "fee_brl": 160.0,
       "last_event_summary": null,
-      "last_verified_at": "2026-12-03T08:47:13-03:00",
+      "last_verified_at": "2026-12-12T07:09:18-03:00",
       "auth_portal_note": "Confirmacao individual de pagamento e local de prova podem exigir area restrita do candidato na VUNESP",
       "active": 1
     },
@@ -40,7 +40,7 @@
       "salary_initial_brl": 13560.0,
       "fee_brl": 350.0,
       "last_event_summary": null,
-      "last_verified_at": "2026-12-03T08:47:13-03:00",
+      "last_verified_at": "2026-12-12T07:09:18-03:00",
       "auth_portal_note": "Situacao individual da inscricao e comprovante de pagamento dependem de area autenticada no CEBRASPE",
       "active": 1
     }
