@@ -1,0 +1,45 @@
+{
+  "anchor_date": "2026-11-25",
+  "always_included": [
+    "UNIAO"
+  ],
+  "excluded_ufs": [
+    "ES"
+  ],
+  "weeks": {
+    "1": [
+      "SP",
+      "RJ",
+      "MG",
+      "PR",
+      "SC",
+      "RS"
+    ],
+    "2": [
+      "BA",
+      "PE",
+      "CE",
+      "MA",
+      "PB",
+      "RN",
+      "PI"
+    ],
+    "3": [
+      "AL",
+      "SE",
+      "DF",
+      "GO",
+      "MT",
+      "MS"
+    ],
+    "4": [
+      "AC",
+      "AM",
+      "AP",
+      "PA",
+      "RO",
+      "RR",
+      "TO"
+    ]
+  }
+}

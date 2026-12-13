@@ -1,0 +1,99 @@
+{
+  "layer_1_public_apis": [
+    {
+      "id": "pncp_consulta",
+      "url": "https://pncp.gov.br/api/consulta/v1",
+      "type": "rest_json",
+      "free": true,
+      "auth": false
+    },
+    {
+      "id": "pncp_arquivos",
+      "url": "https://pncp.gov.br/pncp-api/v1",
+      "type": "rest_json_pdf",
+      "free": true,
+      "auth": false
+    },
+    {
+      "id": "comprasgov_14133",
+      "url": "https://dadosabertos.compras.gov.br/modulo-contratacoes/1_consultarContratacoes_PNCP_14133",
+      "type": "rest_json",
+      "free": true,
+      "auth": false
+    },
+    {
+      "id": "querido_diario",
+      "url": "https://queridodiario.ok.org.br/api/gazettes",
+      "type": "rest_json",
+      "free": true,
+      "auth": false
+    },
+    {
+      "id": "dou_secao3",
+      "url": "https://www.in.gov.br/leiturajornal",
+      "type": "web_public",
+      "free": true,
+      "auth": false
+    }
+  ],
+  "private_and_legaltech_platforms": [
+    {
+      "name": "LawyerlinQ",
+      "catalog_access_status": "somente_institucional_ou_convite",
+      "auto_scrape": false
+    },
+    {
+      "name": "YbyJobs",
+      "catalog_access_status": "foco_talentos_e_cadastro_verificar_pj",
+      "auto_scrape": false
+    },
+    {
+      "name": "Enok",
+      "catalog_access_status": "nao_confirmado_catalogo_publico_gratuito",
+      "auto_scrape": false
+    },
+    {
+      "name": "Juris Correspondente",
+      "catalog_access_status": "cadastro_gratis_plano_pago_para_responder",
+      "auto_scrape": false
+    },
+    {
+      "name": "AdvanceLaw",
+      "catalog_access_status": "rede_fechada_corporativa_sem_catalogo_publico",
+      "auto_scrape": false
+    },
+    {
+      "name": "Priori",
+      "catalog_access_status": "marketplace_corporativo_restrito_login",
+      "auto_scrape": false
+    },
+    {
+      "name": "RFx Legal",
+      "catalog_access_status": "plataforma_privada_sem_catalogo_publico_verificado",
+      "auto_scrape": false
+    },
+    {
+      "name": "Legal Tracker",
+      "catalog_access_status": "software_saas_thomson_reuters_privado",
+      "auto_scrape": false
+    }
+  ],
+  "prohibited_services": [
+    "Firecrawl",
+    "paid_proxies",
+    "token_billed_external_ai_apis",
+    "auto_converting_trials",
+    "captcha_bypass"
+  ],
+  "private_sectors_watchlist": [
+    "bancos",
+    "seguradoras",
+    "energia",
+    "telecomunicacoes",
+    "construcao",
+    "saude",
+    "tecnologia",
+    "varejo",
+    "agronegocio"
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "version": "2026-12-13-v1.2",
+  "excluded_ufs": [
+    "ES"
+  ],
+  "excluded_pncp_ids": [
+    "09281224000193-1-000029/2026",
+    "01613394000116-1-000031/2026",
+    "01613394000116-1-000032/2026",
+    "07551179000114-1-000087/2026",
+    "33919960000109-1-000053/2026",
+    "10745790000198-1-000008/2026",
+    "75904524000106-1-000494/2026"
+  ],
+  "excluded_entities": [
+    {
+      "label": "Camara Municipal de Reginopolis/SP",
+      "uf": "SP",
+      "match_tokens": [
+        "camara municipal de reginopolis",
+        "camara de reginopolis"
+      ]
+    },
+    {
+      "label": "Prefeitura de Paracambi/RJ (REURB)",
+      "uf": "RJ",
+      "match_tokens": [
+        "paracambi"
+      ],
+      "scope_keywords": [
+        "reurb",
+        "regularizacao fundiaria"
+      ]
+    },
+    {
+      "label": "CONVALE/MG",
+      "uf": "MG",
+      "match_tokens": [
+        "convale",
+        "consorcio intermunicipal de desenvolvimento regional do vale do rio grande"
+      ]
+    },
+    {
+      "label": "MGI/MG",
+      "uf": "MG",
+      "match_tokens": [
+        "mgi - minas gerais",
+        "minas gerais participacoes"
+      ]
+    },
+    {
+      "label": "BANESE/SE (todos os credenciamentos)",
+      "uf": "SE",
+      "match_tokens": [
+        "banese",
+        "banco do estado de sergipe"
+      ]
+    },
+    {
+      "label": "Contagem/MG",
+      "uf": "MG",
+      "match_tokens": [
+        "contagem"
+      ]
+    },
+    {
+      "label": "Fortim/CE",
+      "uf": "CE",
+      "match_tokens": [
+        "fortim"
+      ]
+    },
+    {
+      "label": "CIMINAS/MG",
+      "uf": "MG",
+      "match_tokens": [
+        "ciminas"
+      ]
+    },
+    {
+      "label": "Metro de Sao Paulo (todos os credenciamentos e oportunidades)",
+      "uf": "SP",
+      "match_tokens": [
+        "companhia do metropolitano de sao paulo",
+        "metro de sao paulo"
+      ]
+    }
+  ],
+  "excluded_specific_processes": [
+    {
+      "label": "Fundacao Hospitalar Municipal Joao Henrique (Conceicao das Alagoas/MG) Concorrencia 001/2026 PA 028/2026",
+      "uf": "MG",
+      "entity_tokens": [
+        "fundacao hospitalar municipal joao henrique",
+        "conceicao das alagoas"
+      ],
+      "pncp_ids": [
+        "09281224000193-1-000029/2026"
+      ],
+      "process_tokens": [
+        "028/2026",
+        "28/2026"
+      ],
+      "modality_tokens": [
+        "concorrencia 001/2026",
+        "concorrencia 1/2026"
+      ]
+    },
+    {
+      "label": "Franciscopolis/MG Pregao 12/2026",
+      "uf": "MG",
+      "entity_tokens": [
+        "franciscopolis"
+      ],
+      "pncp_ids": [
+        "01613394000116-1-000031/2026",
+        "01613394000116-1-000032/2026"
+      ],
+      "process_tokens": [],
+      "modality_tokens": [
+        "pregao 12/2026",
+        "pregao 012/2026"
+      ]
+    },
+    {
+      "label": "Quiterianopolis/CE Concorrencia 050/2026",
+      "uf": "CE",
+      "entity_tokens": [
+        "quiterianopolis"
+      ],
+      "pncp_ids": [
+        "07551179000114-1-000087/2026"
+      ],
+      "process_tokens": [],
+      "modality_tokens": [
+        "concorrencia 050/2026",
+        "concorrencia 50/2026"
+      ]
+    },
+    {
+      "label": "Pereiro/CE oportunidade anteriormente excluida (verificar processo especifico antes de ampliar)",
+      "uf": "CE",
+      "entity_tokens": [
+        "pereiro"
+      ],
+      "pncp_ids": [],
+      "process_tokens": [
+        "anteriormente excluida"
+      ],
+      "modality_tokens": [],
+      "note": "Identificador numerico exato nao fornecido no historico. Sinalizar revisao manual caso surja novo edital de Pereiro/CE."
+    },
+    {
+      "label": "Riacho dos Machados/MG Dispensas 009/2026 (PA 091/2026) e 010/2026 (PA 092/2026)",
+      "uf": "MG",
+      "entity_tokens": [
+        "riacho dos machados"
+      ],
+      "pncp_ids": [],
+      "process_tokens": [
+        "091/2026",
+        "91/2026",
+        "092/2026",
+        "92/2026"
+      ],
+      "modality_tokens": [
+        "dispensa 009/2026",
+        "dispensa 9/2026",
+        "dispensa 010/2026",
+        "dispensa 10/2026"
+      ]
+    },
+    {
+      "label": "Santa Rita do Itueto/MG Dispensa 032/2026 (PA 088/2026)",
+      "uf": "MG",
+      "entity_tokens": [
+        "santa rita do itueto"
+      ],
+      "pncp_ids": [],
+      "process_tokens": [
+        "088/2026",
+        "88/2026"
+      ],
+      "modality_tokens": [
+        "dispensa 032/2026",
+        "dispensa 32/2026"
+      ]
+    },
+    {
+      "label": "Municipio de Madre de Deus/BA Dispensa Eletronica DE4-2026-1 (Proc. 1621/2026)",
+      "uf": "BA",
+      "entity_tokens": [
+        "madre de deus"
+      ],
+      "pncp_ids": [
+        "33919960000109-1-000053/2026"
+      ],
+      "process_tokens": [
+        "1621/2026"
+      ],
+      "modality_tokens": [
+        "de4-2026-1",
+        "dispensa eletronica de4-2026-1",
+        "dispensa 4/2026"
+      ],
+      "note": "Excluido pelo usuario em 13/12/2026. Bloqueia apenas este processo especifico, nao o municipio inteiro."
+    },
+    {
+      "label": "ADRMBH / REURB-S Vila Ideal em Ibirite/MG Credenciamento 11/2026 (Proc. 2431001 000011/2026)",
+      "uf": "MG",
+      "entity_tokens": [
+        "adrmbh",
+        "agencia de desenvolvimento da regiao metropolitana de belo horizonte"
+      ],
+      "pncp_ids": [
+        "10745790000198-1-000008/2026"
+      ],
+      "process_tokens": [
+        "2431001 000011/2026",
+        "000011/2026"
+      ],
+      "modality_tokens": [
+        "credenciamento 11/2026",
+        "credenciamento 011/2026"
+      ],
+      "note": "Excluido pelo usuario em 13/12/2026. Bloqueia apenas este processo especifico, nao a ADRMBH nem Ibirite/MG inteiros."
+    },
+    {
+      "label": "Municipio de Campo Mourao/PR PMI Smart Campo Mourao 001/2026 (Proc. 57900/2026)",
+      "uf": "PR",
+      "entity_tokens": [
+        "campo mourao",
+        "ipplan"
+      ],
+      "pncp_ids": [
+        "75904524000106-1-000494/2026"
+      ],
+      "process_tokens": [
+        "57900/2026"
+      ],
+      "modality_tokens": [
+        "pmi 001/2026",
+        "pmi 1/2026",
+        "001/2026 - pmi"
+      ],
+      "note": "Excluido pelo usuario em 13/12/2026. Bloqueia apenas este processo especifico, nao o municipio inteiro."
+    }
+  ],
+  "blocked_partners": [
+    {
+      "name": "Germano Construcao Ltda",
+      "match_tokens": [
+        "germano construcao",
+        "germano construcoes"
+      ],
+      "reason": "Usuario informou que a empresa ainda nao esta apta a licitar. Nao indicar como parceira, consorciada, subcontratada, fonte de equipe ou acervo. Nao exclui o certame em si."
+    }
+  ]
+}

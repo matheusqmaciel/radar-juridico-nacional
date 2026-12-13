@@ -1,0 +1,58 @@
+{
+  "anchor_date": "2026-11-25",
+  "active_calendar_cycle": 1,
+  "active_calendar_week": 3,
+  "week_start": "2026-12-09",
+  "week_end": "2026-12-15",
+  "target_ufs": [
+    "AL",
+    "SE",
+    "DF",
+    "GO",
+    "MT",
+    "MS"
+  ],
+  "tier2_active_block": "A",
+  "tier3_next_block": "B01",
+  "tier3_completed_blocks": [],
+  "tier2_completed_blocks": [],
+  "tier1_completed_ufs": [],
+  "current_week_uf_status": {
+    "AL": "cobertura_parcial",
+    "SE": "cobertura_parcial",
+    "DF": "cobertura_parcial",
+    "GO": "cobertura_parcial",
+    "MT": "cobertura_parcial",
+    "MS": "cobertura_parcial"
+  },
+  "pending_backlog": [
+    {
+      "cycle": 1,
+      "week": 1,
+      "pending_ufs": [
+        "SP",
+        "RJ",
+        "MG",
+        "PR",
+        "SC",
+        "RS"
+      ],
+      "reason": "Historico inicial de 13/12/2026 registrou lacunas de cobertura sem conclusao integral."
+    },
+    {
+      "cycle": 1,
+      "week": 2,
+      "pending_ufs": [
+        "BA",
+        "PE",
+        "CE",
+        "MA",
+        "PB",
+        "RN",
+        "PI"
+      ],
+      "reason": "Historico inicial de 13/12/2026 registrou lacunas de cobertura sem conclusao integral."
+    }
+  ],
+  "note": "Nenhum bloco municipal integralmente concluido em 13/12/2026. Historico preservado sem reinicio artificial."
+}

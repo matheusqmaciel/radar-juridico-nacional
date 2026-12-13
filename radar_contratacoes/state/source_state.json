@@ -1,0 +1,155 @@
+{
+  "pncp_proposta:12:AL": {
+    "source_id": "pncp_proposta:12:AL",
+    "last_attempt_at": "2026-12-13T11:19:43.851284-03:00",
+    "last_success_at": "2026-12-13T11:19:43.851284-03:00",
+    "covered_interval": "2026-12-13..20270331",
+    "last_status": "consulta_concluida_com_resultados",
+    "pages_fetched": 1,
+    "pages_pending": 0,
+    "total_pages": 1,
+    "total_records": 31,
+    "cursor": {
+      "next_page": 1,
+      "closing_until": "20270331",
+      "completed": true
+    },
+    "consecutive_failures": 0,
+    "last_error": null,
+    "requests_consumed": 1,
+    "bytes_consumed": 65883
+  },
+  "pncp_proposta:12:SE": {
+    "source_id": "pncp_proposta:12:SE",
+    "last_attempt_at": "2026-12-13T11:19:43.851284-03:00",
+    "last_success_at": "2026-12-13T11:19:43.851284-03:00",
+    "covered_interval": "2026-12-13..20270331",
+    "last_status": "consulta_concluida_com_resultados",
+    "pages_fetched": 1,
+    "pages_pending": 0,
+    "total_pages": 1,
+    "total_records": 10,
+    "cursor": {
+      "next_page": 1,
+      "closing_until": "20270331",
+      "completed": true
+    },
+    "consecutive_failures": 0,
+    "last_error": null,
+    "requests_consumed": 1,
+    "bytes_consumed": 20140
+  },
+  "pncp_proposta:12:DF": {
+    "source_id": "pncp_proposta:12:DF",
+    "last_attempt_at": "2026-12-13T11:19:43.851284-03:00",
+    "last_success_at": "2026-12-13T11:19:43.851284-03:00",
+    "covered_interval": "2026-12-13..20270331",
+    "last_status": "consulta_concluida_com_resultados",
+    "pages_fetched": 1,
+    "pages_pending": 0,
+    "total_pages": 1,
+    "total_records": 32,
+    "cursor": {
+      "next_page": 1,
+      "closing_until": "20270331",
+      "completed": true
+    },
+    "consecutive_failures": 0,
+    "last_error": null,
+    "requests_consumed": 1,
+    "bytes_consumed": 71129
+  },
+  "pncp_proposta:12:GO": {
+    "source_id": "pncp_proposta:12:GO",
+    "last_attempt_at": "2026-12-13T11:19:43.851284-03:00",
+    "last_success_at": null,
+    "covered_interval": null,
+    "last_status": "cobertura_parcial",
+    "pages_fetched": 1,
+    "pages_pending": 7,
+    "total_pages": 8,
+    "total_records": 379,
+    "cursor": {
+      "next_page": 2,
+      "closing_until": "20270331",
+      "completed": false
+    },
+    "consecutive_failures": 0,
+    "last_error": null,
+    "requests_consumed": 1,
+    "bytes_consumed": 103888
+  },
+  "pncp_proposta:12:MT": {
+    "source_id": "pncp_proposta:12:MT",
+    "last_attempt_at": "2026-12-13T11:19:43.851284-03:00",
+    "last_success_at": "2026-12-13T11:19:43.851284-03:00",
+    "covered_interval": "2026-12-13..20270331",
+    "last_status": "consulta_concluida_com_resultados",
+    "pages_fetched": 1,
+    "pages_pending": 0,
+    "total_pages": 1,
+    "total_records": 31,
+    "cursor": {
+      "next_page": 1,
+      "closing_until": "20270331",
+      "completed": true
+    },
+    "consecutive_failures": 0,
+    "last_error": null,
+    "requests_consumed": 1,
+    "bytes_consumed": 64664
+  },
+  "pncp_proposta:12:MS": {
+    "source_id": "pncp_proposta:12:MS",
+    "last_attempt_at": "2026-12-13T11:19:43.851284-03:00",
+    "last_success_at": "2026-12-13T11:19:43.851284-03:00",
+    "covered_interval": "2026-12-13..20270331",
+    "last_status": "consulta_concluida_com_resultados",
+    "pages_fetched": 1,
+    "pages_pending": 0,
+    "total_pages": 1,
+    "total_records": 20,
+    "cursor": {
+      "next_page": 1,
+      "closing_until": "20270331",
+      "completed": true
+    },
+    "consecutive_failures": 0,
+    "last_error": null,
+    "requests_consumed": 1,
+    "bytes_consumed": 49591
+  },
+  "comprasgov_14133:12": {
+    "source_id": "comprasgov_14133:12",
+    "last_attempt_at": "2026-12-13T11:19:43.851284-03:00",
+    "last_success_at": "2026-12-13T11:19:43.851284-03:00",
+    "covered_interval": "2026-12-06..2026-12-13",
+    "last_status": "consulta_concluida_sem_resultados",
+    "cursor": {
+      "pagina": 1,
+      "completed": true
+    },
+    "requests_consumed": 1,
+    "bytes_consumed": 73,
+    "total_pages": 0,
+    "total_records": 0,
+    "pages_fetched": 1,
+    "pages_pending": 0,
+    "last_error": null
+  },
+  "querido_diario:2927408": {
+    "source_id": "querido_diario:2927408",
+    "last_attempt_at": "2026-12-13T11:19:43.851284-03:00",
+    "last_success_at": "2026-12-13T11:19:43.851284-03:00",
+    "covered_interval": "2026-12-06..2026-12-13",
+    "last_status": "consulta_concluida_sem_resultados",
+    "cursor": {
+      "offset": 0,
+      "completed": true
+    },
+    "requests_consumed": 1,
+    "bytes_consumed": 34,
+    "total_records": 0,
+    "last_error": null
+  }
+}

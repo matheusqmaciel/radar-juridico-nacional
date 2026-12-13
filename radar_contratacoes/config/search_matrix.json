@@ -1,0 +1,77 @@
+{
+  "version": "1.0.0",
+  "separate_modalities": [
+    {
+      "group": "licitacao",
+      "pncp_codes": [
+        4,
+        6
+      ],
+      "labels": [
+        "Concorrencia Eletronica",
+        "Pregao Eletronico"
+      ]
+    },
+    {
+      "group": "dispensa",
+      "pncp_codes": [
+        8
+      ],
+      "labels": [
+        "Dispensa"
+      ]
+    },
+    {
+      "group": "inexigibilidade",
+      "pncp_codes": [
+        9
+      ],
+      "labels": [
+        "Inexigibilidade"
+      ]
+    },
+    {
+      "group": "credenciamento",
+      "pncp_codes": [
+        12
+      ],
+      "labels": [
+        "Credenciamento"
+      ]
+    }
+  ],
+  "terms": [
+    "contratacao de escritorio de advocacia",
+    "contratacao de servicos advocaticios",
+    "assessoria e consultoria juridica",
+    "servicos tecnicos especializados de natureza intelectual",
+    "notoria especializacao",
+    "credenciamento de escritorios",
+    "patrocinio judicial e administrativo",
+    "RFP",
+    "request for proposal",
+    "banco de fornecedores e cadastro de prestadores",
+    "pareceres juridicos",
+    "treinamento juridico",
+    "recuperacao judicial e extrajudicial",
+    "arbitragem e mediacao",
+    "contencioso tributario",
+    "compliance e integridade",
+    "LGPD e protecao de dados",
+    "reestruturacao societaria",
+    "due diligence juridica",
+    "defesa em processos administrativos",
+    "sustentacao oral",
+    "cobranca judicial e extrajudicial",
+    "auditoria juridica",
+    "regularizacao fundiaria",
+    "licitacoes e contratos",
+    "trabalhista",
+    "previdenciario",
+    "eleitoral",
+    "administrativo",
+    "municipal",
+    "civil",
+    "consumidor"
+  ]
+}

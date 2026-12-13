@@ -1,0 +1,70 @@
+{
+  "verified_at": "2026-12-13T11:00:00-03:00",
+  "policy": {
+    "module_max_share_default": 0.05,
+    "global_reserve_share_default": 0.3,
+    "thresholds_pct": {
+      "reduce_low_priority": 70,
+      "critical_only": 85,
+      "stop_module": 100
+    },
+    "priority_rule": "Concursos e rotinas existentes tem prioridade absoluta. Nunca interromper concursos por causa deste modulo."
+  },
+  "services": {
+    "github_actions_usd": {
+      "quota_type": "monthly_shared",
+      "doc_url": "https://docs.github.com/billing/managing-billing-for-github-actions/about-billing-for-github-actions",
+      "plan_assumed": "GitHub Free (conta pessoal, a confirmar pelo usuario)",
+      "monthly_free_quota": 12.0,
+      "unit": "USD",
+      "runner_rates_usd_per_min": {
+        "linux_1core_slim": 0.002,
+        "linux_2core": 0.006,
+        "linux_2core_arm64": 0.005,
+        "windows_2core": 0.01,
+        "macos_3_or_4core": 0.062
+      },
+      "artifact_storage_free_mb": 500,
+      "cache_storage_per_repo_gb": 10,
+      "reset_rule": "Inicio de cada ciclo de cobranca da conta (data exata a confirmar em Settings -> Billing).",
+      "module_max_share": 0.05,
+      "global_reserve_share": 0.3,
+      "other_routines_used": 0.0,
+      "other_routines_projected_until_reset": 0.0,
+      "variation_safety_margin": 0.0,
+      "user_other_reserve": 0.0,
+      "requires_quota_verification": true,
+      "shared_quota_verified": false,
+      "recurring_enabled": false,
+      "note": "5% de US$ 12 = US$ 0,60/mes (~100 min Linux 2-core ou 300 min Linux 1-core slim). Reserva global 30% = US$ 3,60/mes. Recorrencia bloqueada ate verificacao do saldo real da conta privada."
+    },
+    "github_rest_api": {
+      "quota_type": "per_run_cap",
+      "doc_url": "https://docs.github.com/rest/using-the-rest-api/rate-limits-for-the-rest-api",
+      "documented_limit_github_token_per_hour_per_repo": 1000,
+      "max_units_per_run": 30,
+      "unit": "requests"
+    },
+    "pncp_api": {
+      "quota_type": "per_run_cap",
+      "doc_url": "https://pncp.gov.br/api/consulta/swagger-ui/index.html",
+      "documented_page_size_max": 500,
+      "observed_behavior_2026_12_13": "HTTP 429 observado apos ~12 requisicoes rapidas (0,15s) em /v1/contratacoes/proposta. Usar delay >= 1,5s e circuit breaker.",
+      "max_units_per_run": 15,
+      "unit": "requests"
+    },
+    "comprasgov_api": {
+      "quota_type": "per_run_cap",
+      "doc_url": "https://dadosabertos.compras.gov.br/swagger-ui/index.html",
+      "max_units_per_run": 10,
+      "unit": "requests"
+    },
+    "querido_diario_api": {
+      "quota_type": "per_run_cap",
+      "doc_url": "https://queridodiario.ok.org.br/api/docs",
+      "observed_behavior_2026_12_13": "api.queridodiario.ok.org.br retornou 503; queridodiario.ok.org.br/api/ retornou 200 em teste simples e 503 intermitente em buscas por termo.",
+      "max_units_per_run": 8,
+      "unit": "requests"
+    }
+  }
+}

@@ -1,0 +1,284 @@
+{
+  "pncp:79831566000115-1-000027/2026": {
+    "canonical_id": "pncp:79831566000115-1-000027/2026",
+    "numero_controle_pncp": "79831566000115-1-000027/2026",
+    "data_ato": "2026-10-26",
+    "contratante": "Conselho Regional de Medicina do Estado de Santa Catarina (CRM-SC)",
+    "natureza": "Federal (Autarquia)",
+    "uf": "SC",
+    "municipio": "Florianopolis",
+    "objeto": "Assessoria e consultoria juridica trabalhista continuada (contenciosa, consultiva, preventiva e estrategica, 720h em 24 meses)",
+    "areas": [
+      "Trabalhista",
+      "Contencioso",
+      "Consultivo"
+    ],
+    "modalidade_numero": "Concorrencia Eletronica 36/2026 (CE 01/2026)",
+    "prazo_e_fuso": "17/12/2026 10:00 BRT",
+    "valor_exibicao": "R$ 629.625,60 (24 meses)",
+    "valor_estimado": 629625.6,
+    "regime_legal": "Lei 14.133/2021, art. 28, II (Tecnica e Preco, TR item 9.1, p. 27)",
+    "categoria": "oportunidade_aberta",
+    "status_presenca": "compatibilidade_operacional_pendente",
+    "justificativa_presenca": "TR item 5.2.1.10 (p. 8): reunioes presenciais ou virtuais sempre que a Presidencia entender necessario (sem minimo mensal, mas sem garantia remota absoluta). Item 4.1.1 (p. 4) admite subcontratacao parcial de correspondentes. Item 5.6 (p. 10) veda reembolso para atos na sede em Florianopolis/SC.",
+    "recomendada": false,
+    "aderencia": "media",
+    "justificativa_aderencia": "A sociedade possui experiencia trabalhista conhecida na assessoria a escola privada. Nao se presume que o mestrado na UFBA em Saude, Ambiente e Trabalho substitua experiencia em consultoria ou contencioso trabalhista.",
+    "urgencia": "alta",
+    "link_oficial": "https://pncp.gov.br/app/editais/79831566000115/2026/27",
+    "plataforma": "Compras.gov.br (https://cnetmobile.estaleiro.serpro.gov.br/comprasnet-web/public/compras/acompanhamento-compra?compra=38918003000362026)",
+    "processo": "SGED 6834/2026",
+    "situacao_fonte": "Divulgada no PNCP",
+    "data_atualizacao_fonte": "2026-10-26T09:06:19",
+    "admite_pj": true,
+    "justificativa_pj": "Contratacao de pessoa juridica especializada com registro na OAB (TR item 9.14.1, p. 29).",
+    "divergencias": [],
+    "habilitacao_documental": "a confirmar com Matheus (registro OAB da sociedade + atestado tecnico-operacional de 360h OU 12 meses de servicos advocaticios trabalhistas equivalentes, TR itens 9.14.1 e 9.15.1.1, p. 29).",
+    "pontuacao_tecnica": "a confirmar com Matheus (julgamento por Tecnica e Preco, conferir criterios completos no Edital arquivos/2).",
+    "viabilidade_economico_operacional": "a confirmar com Matheus (R$ 874,48/h estimada, sem reembolso para atos em Florianopolis/SC, ressarcimento fora com autorizacao previa, TR itens 5.6 e 5.7.2, pp. 10-11).",
+    "vantagem_concreta": "Valor relevante (R$ 629.625,60 por 24 meses, prorrogavel ate 10 anos), exigencia alternativa de 12 meses em vez de 360 horas e permissao de correspondentes para atos.",
+    "obstaculo_objetivo": "Julgamento por Tecnica e Preco em 4 dias, prazo limite de esclarecimento/impugnacao em 14/12/2026, ausencia de reembolso para atos presenciais em Florianopolis/SC e reunioes presenciais a criterio da Presidencia.",
+    "exigencia_documental_decisiva": "Certidao OAB da sociedade (item 9.14.1, p. 29) e atestado(s) tecnico-operacionais comprovando 360h OU 12 meses de servicos advocaticios trabalhistas equivalentes (item 9.15.1.1, p. 29).",
+    "pontos_a_confirmar": [
+      "Atestado tecnico-operacional de 360h ou 12 meses em trabalhista (nao substituir por pesquisa academica UFBA)",
+      "Pontuacao tecnica competitiva na matriz de Tecnica e Preco do Edital completo",
+      "Regime de garantia contratual (TR p. 5) e custos de deslocamento/correspondente em Florianopolis/SC",
+      "Regularidade cadastral municipal e SICAF/Compras.gov.br"
+    ],
+    "proxima_acao": "Ler hoje o Edital completo (arquivos/2) para avaliar pontuacao tecnica e eventual pedido de esclarecimento ate 14/12/2026 sobre realizacao remota de reunioes.",
+    "citacoes_documentais": [
+      "TR (arquivos/4), p. 1 (item 1.4), p. 4 (item 4.1.1), p. 8 (item 5.2.1.10), p. 9 (itens 5.2.1.12 e 5.2.2), pp. 10-11 (itens 5.6, 5.7.1 e 5.7.2), p. 27 (itens 9.1-9.2), p. 29 (itens 9.14.1, 9.15.1.1 e 9.15.1.1.1)"
+    ],
+    "fontes_urls": [
+      "https://pncp.gov.br/app/editais/79831566000115/2026/27",
+      "https://pncp.gov.br/pncp-api/v1/orgaos/79831566000115/compras/2026/27/arquivos/4",
+      "https://pncp.gov.br/pncp-api/v1/orgaos/79831566000115/compras/2026/27/arquivos/2"
+    ],
+    "document_hashes": {
+      "crmsc_tr.pdf": "656128700a30",
+      "edital_assinado_116p": "c7f8cafa57db"
+    },
+    "matched_terms": [
+      "assessoria juridica",
+      "consultoria juridica",
+      "trabalhista"
+    ],
+    "first_seen_at": "2026-12-13T11:05:00-03:00",
+    "last_checked_at": "2026-12-13T11:48:49-03:00",
+    "version": 1,
+    "content_hash": "c723b066d119ad8e2b95eae867dfa6b558c96cefcd7a4e79923b96766cd201fe",
+    "decisao_usuario": "mantida em 13/12/2026",
+    "prazo_impugnacao_esclarecimento": "14/12/2026 (via concorrencia@crmsc.org.br, edital item 11.3, p. 20)",
+    "consorcio_permitido": false,
+    "criterio_julgamento": "Tecnica e Preco, modo fechado, NF = 0,6 x NT + 0,4 x NP (Anexo II, pp. 70 e 71)"
+  },
+  "pncp:46119855000137-1-000129/2026": {
+    "canonical_id": "pncp:46119855000137-1-000129/2026",
+    "numero_controle_pncp": "46119855000137-1-000129/2026",
+    "data_ato": "2026-11-25",
+    "contratante": "SANASA Campinas (Soc. de Abastecimento de Agua e Saneamento S/A)",
+    "natureza": "Estatal (SEM)",
+    "uf": "SP",
+    "municipio": "Campinas",
+    "objeto": "Consultoria tributaria e juridico-tributaria sobre impactos da Reforma Tributaria sobre o consumo (180 dias)",
+    "areas": [
+      "Tributario",
+      "Reforma Tributaria"
+    ],
+    "modalidade_numero": "Pregao Eletronico 339/2026 (Licitacoes-e 1102152)",
+    "prazo_e_fuso": "Adiado sine die (sem nova data)",
+    "valor_exibicao": "Sigiloso / nao divulgado",
+    "valor_estimado": 0.0,
+    "regime_legal": "Lei 13.303/2016, art. 32, IV",
+    "categoria": "acompanhamento_suspenso_adiado",
+    "status_presenca": "compatibilidade_operacional_pendente",
+    "justificativa_presenca": "Aguardando republicacao de edital/nova data para reavaliar presenca fisica.",
+    "recomendada": false,
+    "aderencia": "media",
+    "justificativa_aderencia": "Aderente a experiencia conhecida em Direito Tributario. Alertar somente diante de ato oficial novo.",
+    "urgencia": "baixa",
+    "link_oficial": "https://servicos.sanasa.com.br/transparencia/liConteudo2.aspx?var_lici=PP&var_alic=2026&var_nlic=339",
+    "plataforma": "Licitacoes-e BB (1102152)",
+    "processo": "50131/26",
+    "situacao_fonte": "PREGAO ADIADO SINE DIE no portal da SANASA (PNCP desatualizado desde 25/11/2026)",
+    "data_atualizacao_fonte": "2026-11-25T07:57:32",
+    "admite_pj": true,
+    "justificativa_pj": "Pregao eletronico para pessoa juridica especializada.",
+    "divergencias": [
+      "Portal oficial de transparencia da SANASA informa 'PREGAO ADIADO SINE DIE', enquanto o PNCP ainda exibe 30/11/2026 09:00 sem atualizacao desde 25/11/2026. Nao usar 30/11 como prazo vigente."
+    ],
+    "habilitacao_documental": "a confirmar com Matheus quando republicado.",
+    "pontuacao_tecnica": "Menor preco por lote (portal SANASA).",
+    "viabilidade_economico_operacional": "a confirmar com Matheus.",
+    "pontos_a_confirmar": [
+      "Aguardar ato oficial de nova data no DOM Campinas, portal SANASA e Licitacoes-e"
+    ],
+    "proxima_acao": "Manter monitoramento silencioso. Emitir alerta somente se surgir ato oficial novo.",
+    "fontes_urls": [
+      "https://servicos.sanasa.com.br/transparencia/liConteudo2.aspx?var_lici=PP&var_alic=2026&var_nlic=339",
+      "https://pncp.gov.br/app/editais/46119855000137/2026/129",
+      "https://licitacoes-e2.bb.com.br/aop-inter-estatico/visualizar-processo-publico/1102152"
+    ],
+    "matched_terms": [
+      "consultoria tributaria",
+      "juridico-tributaria"
+    ],
+    "first_seen_at": "2026-12-13T11:05:00-03:00",
+    "last_checked_at": "2026-12-13T11:05:00-03:00",
+    "version": 1,
+    "content_hash": "945f7268d2f44478479b43eebd4f2553d05d8e6b3ae46ce5f5a8eb398cef74b6"
+  },
+  "alt:jaguaribe_ce_190201_190202_2026": {
+    "canonical_id": "alt:jaguaribe_ce_190201_190202_2026",
+    "numero_controle_pncp": null,
+    "data_ato": "2026-04-17",
+    "contratante": "Municipio de Jaguaribe",
+    "natureza": "Municipal",
+    "uf": "CE",
+    "municipio": "Jaguaribe",
+    "objeto": "Assessoria e consultoria juridico-administrativa as secretarias municipais (Pre-qualificacao 19.02.01/2026 e Concorrencia 19.02.02/2026)",
+    "areas": [
+      "Publico",
+      "Administrativo",
+      "Municipal"
+    ],
+    "modalidade_numero": "Concorrencia 19.02.02/2026 (Contrato 19.02.02/2026-03)",
+    "prazo_e_fuso": "Encerrado (contrato assinado em 17/04/2026)",
+    "valor_exibicao": "R$ 135.600,00 (contrato FME, 12m)",
+    "valor_estimado": 135600.0,
+    "regime_legal": "Lei 14.133/2021",
+    "categoria": "inteligencia_de_mercado",
+    "status_presenca": "compatibilidade_operacional_pendente",
+    "justificativa_presenca": "Nao aplicavel (processo ja contratado).",
+    "recomendada": false,
+    "aderencia": "alta",
+    "justificativa_aderencia": "Referencia de preco municipal (R$ 11.300,00/mes no contrato do FME). Nao e selecao aberta.",
+    "urgencia": "baixa",
+    "link_oficial": "https://www.jaguaribe.ce.gov.br/licitacoes/1320",
+    "plataforma": "Portal oficial de Jaguaribe/CE",
+    "situacao_fonte": "Adjudicado, homologado e contratado em 17/04/2026 (cabecalho do portal ainda exibe rotulo generico ABERTA)",
+    "admite_pj": true,
+    "divergencias": [
+      "Cabecalho do portal de Jaguaribe exibe 'ABERTA - PROCESSO CADASTRADO', mas o mesmo registro confirma adjudicacao, homologacao e Contrato Original 19.02.02/2026-03 assinado em 17/04/2026.",
+      "Agregadores exibem 26/02/2027 para a Pre-qualificacao 19.02.01/2026, o que nao deve ser tratado como prazo garantido de selecao aberta."
+    ],
+    "fontes_urls": [
+      "https://www.jaguaribe.ce.gov.br/licitacoes/1320",
+      "https://www.jaguaribe.ce.gov.br/contratos/9815/19.02.02202603_2026_0000001.PDF"
+    ],
+    "matched_terms": [
+      "assessoria juridica",
+      "consultoria juridica"
+    ],
+    "first_seen_at": "2026-12-13T11:05:00-03:00",
+    "last_checked_at": "2026-12-13T11:05:00-03:00",
+    "version": 1,
+    "content_hash": "d766546f4e35bfa0d23049535f8f56cdf7ec60c04102269d3d22dac0cbdc4f29"
+  },
+  "pncp:01157536000188-1-000187/2026": {
+    "canonical_id": "pncp:01157536000188-1-000187/2026",
+    "numero_controle_pncp": "01157536000188-1-000187/2026",
+    "data_ato": "2026-12-07",
+    "contratante": "Municipio de Ipora",
+    "natureza": "Municipal",
+    "uf": "GO",
+    "municipio": "Ipora",
+    "objeto": "Assessoria juridica especializada para orientar a comissao de contratacao, pregoeiro e equipe de apoio",
+    "areas": [
+      "Licitacoes e Contratos",
+      "Municipal"
+    ],
+    "modalidade_numero": "Inexigibilidade (PNCP seq. 187/2026)",
+    "prazo_e_fuso": "Contratacao direta (nao aberta)",
+    "valor_exibicao": "R$ 21.000,05",
+    "valor_estimado": 21000.05,
+    "regime_legal": "Lei 14.133/2021 (Inexigibilidade)",
+    "categoria": "inteligencia_de_mercado",
+    "status_presenca": "compatibilidade_operacional_pendente",
+    "justificativa_presenca": "Inteligencia de mercado.",
+    "recomendada": false,
+    "aderencia": "alta",
+    "justificativa_aderencia": "Referencia de precificacao em licitacoes e contratos (Semana 3, GO).",
+    "urgencia": "baixa",
+    "link_oficial": "https://pncp.gov.br/app/editais/01157536000188/2026/187",
+    "matched_terms": [
+      "assessoria juridica"
+    ],
+    "first_seen_at": "2026-12-13T11:05:00-03:00",
+    "last_checked_at": "2026-12-13T11:05:00-03:00",
+    "version": 1,
+    "content_hash": "25a85ec9cc4d57f317c2256eb5134bfed12cb280ed3999e89dde69c302141337"
+  },
+  "pncp:13646740000141-1-000070/2026": {
+    "canonical_id": "pncp:13646740000141-1-000070/2026",
+    "numero_controle_pncp": "13646740000141-1-000070/2026",
+    "data_ato": "2026-12-07",
+    "contratante": "Municipio de Aramari",
+    "natureza": "Municipal",
+    "uf": "BA",
+    "municipio": "Aramari",
+    "objeto": "Contratacao de escritorio de advocacia para assessoria juridica especializada, acompanhamento e postulacao perante Judiciario, Tribunais de Contas e TJBA",
+    "areas": [
+      "Publico",
+      "Municipal",
+      "Contencioso"
+    ],
+    "modalidade_numero": "Inexigibilidade (PNCP seq. 70/2026)",
+    "prazo_e_fuso": "Contratacao direta (nao aberta)",
+    "valor_exibicao": "R$ 66.000,00",
+    "valor_estimado": 66000.0,
+    "regime_legal": "Lei 14.133/2021 (Inexigibilidade)",
+    "categoria": "inteligencia_de_mercado",
+    "status_presenca": "compatibilidade_operacional_pendente",
+    "justificativa_presenca": "Inteligencia de mercado.",
+    "recomendada": false,
+    "aderencia": "alta",
+    "justificativa_aderencia": "Referencia regional de precificacao na Bahia.",
+    "urgencia": "baixa",
+    "link_oficial": "https://pncp.gov.br/app/editais/13646740000141/2026/70",
+    "matched_terms": [
+      "escritorio de advocacia",
+      "assessoria juridica"
+    ],
+    "first_seen_at": "2026-12-13T11:05:00-03:00",
+    "last_checked_at": "2026-12-13T11:05:00-03:00",
+    "version": 1,
+    "content_hash": "e8219c92829f6acb68230e0c7ce3472ee87c0f36d15941af17753d9f7bab2fad"
+  },
+  "pncp:14222566000172-1-000164/2026": {
+    "canonical_id": "pncp:14222566000172-1-000164/2026",
+    "numero_controle_pncp": "14222566000172-1-000164/2026",
+    "data_ato": "2026-12-07",
+    "contratante": "Municipio de Santo Amaro",
+    "natureza": "Municipal",
+    "uf": "BA",
+    "municipio": "Santo Amaro",
+    "objeto": "Assessoria juridica, tecnica e tecnico-contabil para identificacao, apuracao e recuperacao de receitas educacionais (FUNDEB VAAF/VAAT/VAAR e FUNDEF)",
+    "areas": [
+      "Publico",
+      "Tributario",
+      "Financeiro",
+      "Municipal"
+    ],
+    "modalidade_numero": "Inexigibilidade (PNCP seq. 164/2026)",
+    "prazo_e_fuso": "Contratacao direta (nao aberta)",
+    "valor_exibicao": "R$ 1.783.487,60",
+    "valor_estimado": 1783487.6,
+    "regime_legal": "Lei 14.133/2021 (Inexigibilidade)",
+    "categoria": "inteligencia_de_mercado",
+    "status_presenca": "compatibilidade_operacional_pendente",
+    "justificativa_presenca": "Inteligencia de mercado.",
+    "recomendada": false,
+    "aderencia": "alta",
+    "justificativa_aderencia": "Referencia regional na Bahia em recuperacao de receitas educacionais.",
+    "urgencia": "baixa",
+    "link_oficial": "https://pncp.gov.br/app/editais/14222566000172/2026/164",
+    "matched_terms": [
+      "assessoria juridica"
+    ],
+    "first_seen_at": "2026-12-13T11:05:00-03:00",
+    "last_checked_at": "2026-12-13T11:05:00-03:00",
+    "version": 1,
+    "content_hash": "05eb91df3920a489912b8183c07fbd0d8f196d45b575a373405610ea2c77a0a6"
+  }
+}

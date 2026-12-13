@@ -1,0 +1,68 @@
+name: Radar Contratacoes Juridicas (Isolado)
+
+# IMPORTANTE:
+# Execucao recorrente (schedule) mantida DESATIVADA ate verificacao manual
+# do saldo mensal real de GitHub Actions em Settings -> Billing.
+# NUNCA altere o grupo de concurrency para coincidir com jobs de concursos.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Modo de execucao (dry-run ou limited-run)"
+        required: true
+        default: "limited-run"
+        type: choice
+        options:
+          - dry-run
+          - limited-run
+      max_slices:
+        description: "Maximo de fatias PNCP nesta execucao"
+        required: false
+        default: "6"
+        type: string
+  # Descomente somente apos confirmar saldo disponivel >= 30% reserva global
+  # e ajustar shared_quota_verified: true em radar_contratacoes/config/budget_config.json
+  # schedule:
+  #   - cron: "15 10 * * *"  # ~07:15 America/Bahia (fora do horario 06:00/06:30 dos concursos)
+
+permissions:
+  contents: read
+
+concurrency:
+  group: radar-contratacoes-pj-only
+  cancel-in-progress: false
+
+jobs:
+  radar-contratacoes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    continue-on-error: true
+    steps:
+      - name: Checkout apenas codigo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Configurar Python 3.11 (sem dependencias externas pagas)
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Executar testes de seguranca e regressao do modulo
+        run: python3 -m unittest discover -s radar_contratacoes/tests -v
+
+      - name: Executar modulo isolado dentro do orcamento
+        run: |
+          python3 -m radar_contratacoes.runner             --mode "${{ github.event.inputs.mode || 'limited-run' }}"             --max-slices "${{ github.event.inputs.max_slices || '6' }}"             --max-pages 1             --delay 1.8
+
+      - name: Publicar relatorio e estado por retencao minima (7 dias)
+        uses: actions/upload-artifact@v4
+        with:
+          name: radar-contratacoes-output
+          path: |
+            radar_contratacoes/reports/
+            radar_contratacoes/state/source_state.json
+            radar_contratacoes/state/budget_ledger.json
+            radar_contratacoes/state/rotation_state.json
+          retention-days: 7
+          if-no-files-found: warn

@@ -1,0 +1,134 @@
+{
+  "executions": [
+    {
+      "timestamp_brt": "2026-12-13T11:19:28.605926-03:00",
+      "mode": "dry-run",
+      "cycle": 1,
+      "week": 3,
+      "elapsed_seconds": 0.001,
+      "results": []
+    },
+    {
+      "timestamp_brt": "2026-12-13T11:19:43.851284-03:00",
+      "mode": "limited-run",
+      "cycle": 1,
+      "week": 3,
+      "elapsed_seconds": 16.97,
+      "results": [
+        {
+          "slice_key": "pncp_proposta:12:AL",
+          "status": "consulta_concluida_com_resultados",
+          "records_scanned": 31,
+          "pages_done_this_run": 1,
+          "total_pages": 1,
+          "total_records": 31,
+          "next_page": null,
+          "new_ids": [],
+          "updated_ids": [],
+          "excluded": [],
+          "error": null
+        },
+        {
+          "slice_key": "pncp_proposta:12:SE",
+          "status": "consulta_concluida_com_resultados",
+          "records_scanned": 10,
+          "pages_done_this_run": 1,
+          "total_pages": 1,
+          "total_records": 10,
+          "next_page": null,
+          "new_ids": [],
+          "updated_ids": [],
+          "excluded": [],
+          "error": null
+        },
+        {
+          "slice_key": "pncp_proposta:12:DF",
+          "status": "consulta_concluida_com_resultados",
+          "records_scanned": 32,
+          "pages_done_this_run": 1,
+          "total_pages": 1,
+          "total_records": 32,
+          "next_page": null,
+          "new_ids": [],
+          "updated_ids": [],
+          "excluded": [],
+          "error": null,
+          "false_positives_filtered": [
+            "pncp:00488478000102-1-000297/2026 (STJ PRO-SER saude, capturado apenas por 'notoria especializacao' antes da calibracao do filtro)"
+          ]
+        },
+        {
+          "slice_key": "pncp_proposta:12:GO",
+          "status": "cobertura_parcial",
+          "records_scanned": 50,
+          "pages_done_this_run": 1,
+          "total_pages": 8,
+          "total_records": 379,
+          "next_page": 2,
+          "new_ids": [],
+          "updated_ids": [],
+          "excluded": [],
+          "error": null
+        },
+        {
+          "slice_key": "pncp_proposta:12:MT",
+          "status": "consulta_concluida_com_resultados",
+          "records_scanned": 31,
+          "pages_done_this_run": 1,
+          "total_pages": 1,
+          "total_records": 31,
+          "next_page": null,
+          "new_ids": [],
+          "updated_ids": [],
+          "excluded": [],
+          "error": null
+        },
+        {
+          "slice_key": "pncp_proposta:12:MS",
+          "status": "consulta_concluida_com_resultados",
+          "records_scanned": 20,
+          "pages_done_this_run": 1,
+          "total_pages": 1,
+          "total_records": 20,
+          "next_page": null,
+          "new_ids": [],
+          "updated_ids": [],
+          "excluded": [],
+          "error": null
+        },
+        {
+          "slice_key": "comprasgov_14133:12",
+          "status": "consulta_concluida_sem_resultados",
+          "total_records": 0,
+          "error": null
+        },
+        {
+          "slice_key": "querido_diario:2927408",
+          "status": "consulta_concluida_sem_resultados",
+          "total_gazettes": 0,
+          "error": null
+        }
+      ]
+    }
+  ],
+  "user_exclusions_log": [
+    {
+      "timestamp_brt": "2026-12-13T11:33:00-03:00",
+      "scope": "processo_especifico",
+      "excluded": [
+        "33919960000109-1-000053/2026 (Madre de Deus/BA, Dispensa Eletronica DE4-2026-1, Proc. 1621/2026)",
+        "10745790000198-1-000008/2026 (ADRMBH / REURB-S Vila Ideal, Ibirite/MG, Credenciamento 11/2026, Proc. 2431001 000011/2026)"
+      ]
+    },
+    {
+      "timestamp_brt": "2026-12-13T11:48:49-03:00",
+      "scope": "processo_especifico",
+      "excluded": [
+        "75904524000106-1-000494/2026 (Municipio de Campo Mourao/PR, PMI Smart Campo Mourao 001/2026, Proc. 57900/2026)"
+      ],
+      "retained": [
+        "79831566000115-1-000027/2026 (CRM-SC, Concorrencia Eletronica 36/2026, CE 01/2026, Proc. SGED 6834/2026)"
+      ]
+    }
+  ]
+}

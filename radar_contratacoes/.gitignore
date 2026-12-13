@@ -1,0 +1,11 @@
+# Nunca versionar credenciais, CPFs, documentos pessoais ou anexos sigilosos
+*.env
+.env*
+*secret*
+*credential*
+*token*
+*cpf*
+downloads_privados/
+anexos_sigilosos/
+__pycache__/
+*.pyc

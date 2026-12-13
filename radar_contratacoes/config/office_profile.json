@@ -1,0 +1,81 @@
+{
+  "sociedade": {
+    "denominacao_atual": "Matheus Maciel Sociedade Individual de Advocacia",
+    "denominacao_anterior_continuidade": "Rosal, Maciel e Freitas Sociedade de Advocacia",
+    "nota_continuidade": "Usar alteracoes contratuais registradas para demonstrar continuidade da mesma pessoa juridica.",
+    "cnpj": "41.067.296/0001-45",
+    "registro_oab": "OAB/BA 5.575/2021",
+    "acervo_nao_transferivel_automaticamente": [
+      "Carvalho Oliveira & Reis"
+    ],
+    "regime_tributario_informado": "Simples Nacional",
+    "porte_cadastral_informado": "Demais",
+    "nota_enquadramento_me_epp": "Nao dispensa analise do enquadramento e da declaracao exigidos em cada edital.",
+    "nota_cadastral_municipal": "Historico de pendencia cadastral municipal apos alteracao de endereco para Camacari. Nao tratar como resolvida nem impeditiva sem atualizacao documental (a confirmar com Matheus)."
+  },
+  "responsavel": {
+    "nome": "Matheus Queiroz Maciel",
+    "inscricoes_oab": [
+      "OAB/BA 57.754",
+      "OAB/RJ 273.424"
+    ],
+    "base_atuacao": [
+      "Salvador/BA",
+      "Rio de Janeiro/RJ"
+    ],
+    "interesse_geografico": "Nacional (exceto ES)",
+    "interesse_tematico": "Todos os ramos do Direito"
+  },
+  "experiencia_conhecida": [
+    "Direito Publico, Administrativo, Municipal e Eleitoral",
+    "Direito Digital",
+    "Direito Civil e Processual Civil",
+    "Direito Tributario",
+    "Direito Trabalhista e Consumidor na assessoria a escola privada",
+    "Regularizacao fundiaria, inclusive experiencia diretamente vinculada a URBIS",
+    "SAAE Valenca",
+    "SEMED Lauro de Freitas",
+    "Jacaraci",
+    "Camara de Rafael Jambeiro",
+    "Livramento",
+    "Docencia superior"
+  ],
+  "formacao_documental_informada": [
+    {
+      "nivel": "Graduacao",
+      "area": "Direito",
+      "instituicao": "UCSal",
+      "ano": 2017
+    },
+    {
+      "nivel": "Mestrado",
+      "area": "Saude, Ambiente e Trabalho (interdisciplinar)",
+      "instituicao": "UFBA",
+      "equivale_mestrado_em_direito": false
+    },
+    {
+      "nivel": "Mestrado",
+      "area": "Estado, Governo e Politicas Publicas (interdisciplinar)",
+      "instituicao": "FLACSO",
+      "equivale_mestrado_em_direito": false
+    },
+    {
+      "nivel": "Especializacao",
+      "area": "Direito Processual Civil"
+    },
+    {
+      "nivel": "Especializacao",
+      "area": "Direito Eleitoral"
+    },
+    {
+      "nivel": "Especializacao",
+      "area": "Direito Administrativo"
+    }
+  ],
+  "regras_de_avaliacao": [
+    "Nao presumir presenca nem ausencia de experiencia, equipe, atestados, quantitativos, titulos, parceiros ou estrutura nao informados. Registrar sempre: a confirmar com Matheus.",
+    "Nao converter mestrado interdisciplinar em mestrado em Direito quando o edital exigir essa area expressamente.",
+    "Nao presumir que pesquisa academica sobre saude do trabalhador substitui experiencia em consultoria ou contencioso trabalhista.",
+    "Nao confundir palestra com vinculo docente regular, contrato com execucao integral atestada, experiencia pessoal com capacidade operacional da sociedade ou titulo academico com experiencia profissional."
+  ]
+}
