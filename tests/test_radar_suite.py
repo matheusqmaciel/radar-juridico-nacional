@@ -57,9 +57,31 @@ class TestRadarJuridicoBrasil(unittest.TestCase):
         self.assertIn("correlata", reason.lower())
 
     def test_03_procuradoria_municipal_baixa_remuneracao_grupo_a(self):
-        group, ok, _ = classify_salary("Procurador Municipal", "SP", 3500.00)
+        for salary, vacancies in [(3500.00, 1), (10000.00, 6), (12000.00, 5), (12000.00, None)]:
+            group, ok, _ = classify_salary("Procurador Municipal", "SP", salary, immediate_vacancies=vacancies, is_enrolled=False)
+            self.assertEqual(group, "Grupo A")
+            self.assertFalse(ok)
+
+    def test_03b_procuradoria_municipal_fora_ba_aceita_com_vagas_e_salario(self):
+        group, ok, _ = classify_salary("Procurador Municipal", "SP", 10500.00, immediate_vacancies=6, is_enrolled=False)
         self.assertEqual(group, "Grupo A")
         self.assertTrue(ok)
+
+    def test_03c_procuradoria_municipal_bahia_aceita_sem_restricao(self):
+        group, ok, _ = classify_salary("Procurador Municipal", "BA", 3500.00, immediate_vacancies=None, is_enrolled=False)
+        self.assertEqual(group, "Grupo A")
+        self.assertTrue(ok)
+
+    def test_03d_concurso_municipal_fora_ba_inscrito_permanece_aceito(self):
+        group, ok, _ = classify_salary("Procurador Municipal", "SP", 3500.00, immediate_vacancies=1, is_enrolled=True)
+        self.assertEqual(group, "Grupo A")
+        self.assertTrue(ok)
+
+    def test_03e_cargos_juridicos_nao_municipais_sem_restricao(self):
+        for scope in ("regional", "estadual", "distrital", "federal"):
+            group, ok, _ = classify_salary("Procurador", "SP", 5000.00, scope=scope, immediate_vacancies=1)
+            self.assertEqual(group, "Grupo A")
+            self.assertTrue(ok)
 
     def test_04_concurso_residual_abaixo_do_piso_grupo_b(self):
         group, ok, _ = classify_salary("Analista Administrativo Geral", "RJ", 9500.00)
