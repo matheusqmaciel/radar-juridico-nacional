@@ -7,12 +7,16 @@ group_a_no_floor:
 - defensoria_publica
 - delegado_policia
 - carreira_juridica
-- procuradoria_municipal
 - concurso_meio_juridico
 - oficial_de_justica
 - analista_judiciario
 - tecnico_judiciario_compativel
 - docencia_juridica
+group_a_scopes_no_restriction:
+- regional
+- estadual
+- distrital
+- federal
 group_b_floor_20k:
 - controle_externo
 - controle_interno
@@ -24,13 +28,24 @@ group_b_floor_20k:
 - residual_superior
 group_c_territorial_exception:
   uf: BA
+  include_state_and_municipal_legal: true
   apply_floor_automatically: false
+  min_immediate_vacancies: 0
+  min_initial_salary_brl: 0.0
   criteria:
   - convergencia profissional
   - formacao exigida
   - compatibilidade com advocacia
   - conveniencia da lotacao
+municipal_outside_ba_filter:
+  applies_when_uf_not: BA
+  min_immediate_vacancies_exclusive: 5
+  min_immediate_vacancies_inclusive: 6
+  exclude_reserve_list: true
+  min_initial_salary_exclusive_brl: 10000.0
+  preserve_enrolled_contests: true
 rules:
   use_initial_remuneration_only: true
   never_use_end_of_career_salary: true
   register_pending_if_unconfirmed: true
+  preserve_enrolled_municipal_contests: true
